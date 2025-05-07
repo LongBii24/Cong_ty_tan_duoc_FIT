@@ -212,3 +212,6 @@ C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-win
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.genruntimeconfig.cache
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\ref\quan_ly_hieu_thuoc.dll
+C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.ClientModel.dll

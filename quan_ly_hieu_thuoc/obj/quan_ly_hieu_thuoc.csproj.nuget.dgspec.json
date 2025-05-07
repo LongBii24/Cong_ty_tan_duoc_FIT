@@ -50,6 +50,10 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "dependencies": {
+            "Azure.Core": {
+              "target": "Package",
+              "version": "[1.46.0, )"
+            },
             "EPPlus": {
               "target": "Package",
               "version": "[7.1.1, )"
