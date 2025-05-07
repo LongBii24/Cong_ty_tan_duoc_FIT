@@ -29,10 +29,16 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            label10 = new Label();
+            pictureBox1 = new PictureBox();
             groupBox3 = new GroupBox();
+            textTaiKhoan = new TextBox();
+            textMatKhau = new TextBox();
             textEmail = new TextBox();
             textSoDienThoai = new TextBox();
+            label12 = new Label();
             label9 = new Label();
+            label11 = new Label();
             label8 = new Label();
             textDiaChi = new TextBox();
             label7 = new Label();
@@ -46,6 +52,8 @@
             textMaNhanVien = new TextBox();
             label3 = new Label();
             groupBox2 = new GroupBox();
+            btnImportExcel = new Button();
+            btnExportExcel = new Button();
             panel6 = new Panel();
             btnClear = new Button();
             panel5 = new Panel();
@@ -61,8 +69,8 @@
             panel2 = new Panel();
             label1 = new Label();
             textSearch = new TextBox();
-            pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
             groupBox2.SuspendLayout();
             panel6.SuspendLayout();
@@ -72,11 +80,11 @@
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewNhanVien).BeginInit();
             panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
+            panel1.Controls.Add(label10);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(groupBox3);
             panel1.Controls.Add(groupBox2);
@@ -84,17 +92,39 @@
             panel1.Controls.Add(label2);
             panel1.Controls.Add(btnLoad);
             panel1.Controls.Add(panel2);
-            panel1.Location = new Point(-6, 9);
+            panel1.Location = new Point(1, 9);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1305, 724);
+            panel1.Size = new Size(1298, 760);
             panel1.TabIndex = 1;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(0, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(0, 20);
+            label10.TabIndex = 8;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.nhanvien;
+            pictureBox1.Location = new Point(1162, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(119, 128);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 7;
+            pictureBox1.TabStop = false;
             // 
             // groupBox3
             // 
             groupBox3.BackColor = SystemColors.GradientInactiveCaption;
+            groupBox3.Controls.Add(textTaiKhoan);
+            groupBox3.Controls.Add(textMatKhau);
             groupBox3.Controls.Add(textEmail);
             groupBox3.Controls.Add(textSoDienThoai);
+            groupBox3.Controls.Add(label12);
             groupBox3.Controls.Add(label9);
+            groupBox3.Controls.Add(label11);
             groupBox3.Controls.Add(label8);
             groupBox3.Controls.Add(textDiaChi);
             groupBox3.Controls.Add(label7);
@@ -110,10 +140,25 @@
             groupBox3.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox3.Location = new Point(16, 543);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(1275, 179);
+            groupBox3.Size = new Size(1275, 217);
             groupBox3.TabIndex = 6;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông Tin Chi Tiết";
+            // 
+            // textTaiKhoan
+            // 
+            textTaiKhoan.Location = new Point(127, 176);
+            textTaiKhoan.Name = "textTaiKhoan";
+            textTaiKhoan.Size = new Size(245, 31);
+            textTaiKhoan.TabIndex = 4;
+            // 
+            // textMatKhau
+            // 
+            textMatKhau.Location = new Point(534, 175);
+            textMatKhau.Name = "textMatKhau";
+            textMatKhau.Size = new Size(245, 31);
+            textMatKhau.TabIndex = 5;
+            textMatKhau.UseSystemPasswordChar = true;
             // 
             // textEmail
             // 
@@ -129,6 +174,15 @@
             textSoDienThoai.Size = new Size(245, 31);
             textSoDienThoai.TabIndex = 13;
             // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(418, 180);
+            label12.Name = "label12";
+            label12.Size = new Size(91, 25);
+            label12.TabIndex = 3;
+            label12.Text = "Mật Khẩu:";
+            // 
             // label9
             // 
             label9.AutoSize = true;
@@ -137,6 +191,15 @@
             label9.Size = new Size(63, 25);
             label9.TabIndex = 12;
             label9.Text = "Email: ";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(3, 175);
+            label11.Name = "label11";
+            label11.Size = new Size(91, 25);
+            label11.TabIndex = 2;
+            label11.Text = "Tài Khoản:";
             // 
             // label8
             // 
@@ -246,6 +309,8 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(btnImportExcel);
+            groupBox2.Controls.Add(btnExportExcel);
             groupBox2.Controls.Add(panel6);
             groupBox2.Controls.Add(panel5);
             groupBox2.Controls.Add(panel4);
@@ -257,6 +322,30 @@
             groupBox2.TabIndex = 5;
             groupBox2.TabStop = false;
             groupBox2.Text = "Chức Năng";
+            // 
+            // btnImportExcel
+            // 
+            btnImportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnImportExcel.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnImportExcel.Location = new Point(28, 194);
+            btnImportExcel.Name = "btnImportExcel";
+            btnImportExcel.Size = new Size(223, 36);
+            btnImportExcel.TabIndex = 7;
+            btnImportExcel.Text = "Import Excel";
+            btnImportExcel.UseVisualStyleBackColor = false;
+            btnImportExcel.Click += btnImportExcel_Click;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnExportExcel.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnExportExcel.Location = new Point(28, 152);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(223, 36);
+            btnExportExcel.TabIndex = 1;
+            btnExportExcel.Text = "Export Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.Click += btnExportExcel_Click;
             // 
             // panel6
             // 
@@ -410,27 +499,18 @@
             textSearch.TabIndex = 1;
             textSearch.TextChanged += textSearch_TextChanged;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = Properties.Resources.nhanvien;
-            pictureBox1.Location = new Point(1162, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(119, 128);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 7;
-            pictureBox1.TabStop = false;
-            // 
             // FormNhanVien
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1306, 737);
+            ClientSize = new Size(1306, 762);
             Controls.Add(panel1);
             Margin = new Padding(3, 4, 3, 4);
             Name = "FormNhanVien";
             Text = "FormNhanVien";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             groupBox2.ResumeLayout(false);
@@ -442,7 +522,6 @@
             ((System.ComponentModel.ISupportInitialize)dataGridViewNhanVien).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -482,5 +561,12 @@
         private Label label1;
         private TextBox textSearch;
         private PictureBox pictureBox1;
+        private Label label10;
+        private Label label11;
+        private Label label12;
+        private TextBox textTaiKhoan;
+        private TextBox textMatKhau;
+        private Button btnImportExcel;
+        private Button btnExportExcel;
     }
 }

@@ -23,6 +23,40 @@ namespace quan_ly_hieu_thuoc.View
             view();
         }
 
+        //private void view()
+        //{
+        //    List<BacSi> bacSiList = BacSiDAO.List();
+
+        //    // Đặt DataSource của DataGridView là danh sách BacSi
+        //    dataGridViewBacSi.DataSource = bacSiList;
+
+        //    // Đặt tên cột và hiển thị tên cột tương ứng với các thuộc tính của đối tượng BacSi
+        //    dataGridViewBacSi.Columns["maBacSi"].HeaderText = "Mã số";
+        //    dataGridViewBacSi.Columns["tenBacSi"].HeaderText = "Họ tên";
+        //    dataGridViewBacSi.Columns["gioiTinh"].HeaderText = "Giới tính";
+        //    dataGridViewBacSi.Columns["ngaySinh"].HeaderText = "Ngày sinh";
+        //    dataGridViewBacSi.Columns["diaChi"].HeaderText = "Địa chỉ";
+        //    dataGridViewBacSi.Columns["soDienThoai"].HeaderText = "Số điện thoại";
+        //    dataGridViewBacSi.Columns["email"].HeaderText = "Email";
+
+        //    // Ẩn cột ngaySinhDate
+        //    dataGridViewBacSi.Columns["ngaySinhDate"].Visible = false;
+
+        //    // Chỉ cho xem
+        //    foreach (DataGridViewColumn column in dataGridViewBacSi.Columns)
+        //    {
+        //        column.ReadOnly = true;
+        //    }
+
+        //    // Set size
+        //    dataGridViewBacSi.Columns["tenBacSi"].Width = 200;
+        //    dataGridViewBacSi.Columns["email"].Width = 270;
+        //    dataGridViewBacSi.Columns["soDienThoai"].Width = 150;
+
+        //    // ẩn cột bên trái trong cùng
+        //    dataGridViewBacSi.RowHeadersVisible = false;
+        //}
+
         private void view()
         {
             List<BacSi> bacSiList = BacSiDAO.List();
@@ -38,6 +72,8 @@ namespace quan_ly_hieu_thuoc.View
             dataGridViewBacSi.Columns["diaChi"].HeaderText = "Địa chỉ";
             dataGridViewBacSi.Columns["soDienThoai"].HeaderText = "Số điện thoại";
             dataGridViewBacSi.Columns["email"].HeaderText = "Email";
+            dataGridViewBacSi.Columns["taiKhoan"].HeaderText = "Tài khoản";
+            dataGridViewBacSi.Columns["matKhau"].HeaderText = "Mật khẩu";
 
             // Ẩn cột ngaySinhDate
             dataGridViewBacSi.Columns["ngaySinhDate"].Visible = false;
@@ -52,6 +88,10 @@ namespace quan_ly_hieu_thuoc.View
             dataGridViewBacSi.Columns["tenBacSi"].Width = 200;
             dataGridViewBacSi.Columns["email"].Width = 270;
             dataGridViewBacSi.Columns["soDienThoai"].Width = 150;
+            dataGridViewBacSi.Columns["taiKhoan"].Width = 150;
+
+            // For security, you might want to hide the actual password values
+            dataGridViewBacSi.Columns["matKhau"].Visible = false;
 
             // ẩn cột bên trái trong cùng
             dataGridViewBacSi.RowHeadersVisible = false;
@@ -61,6 +101,31 @@ namespace quan_ly_hieu_thuoc.View
         {
             view();
         }
+
+        //private void btnInsert_Click(object sender, EventArgs e)
+        //{
+        //    BacSi bacSi = new BacSi()
+        //    {
+        //        tenBacSi = textTenBacSi.Text,
+        //        gioiTinh = radioButtonNam.Checked ? "Nam" : "Nữ",
+        //        ngaySinh = dateTimePickerNgaySinh.Value.ToString(),
+        //        diaChi = textDiaChi.Text,
+        //        soDienThoai = textSoDienThoai.Text,
+        //        email = textEmail.Text,
+        //    };
+        //    int rowsAffected = BacSiDAO.Create(bacSi);
+
+        //    if (rowsAffected > 0)
+        //    {
+        //        // Hiển thị thông báo hoặc xử lý khi thêm mới thành công
+        //        MessageBox.Show("Thêm mới thành công");
+        //    }
+        //    else
+        //    {
+        //        // Hiển thị thông báo hoặc xử lý khi thêm mới không thành công
+        //        MessageBox.Show("Thêm mới không thành công");
+        //    }
+        //}
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
@@ -72,24 +137,62 @@ namespace quan_ly_hieu_thuoc.View
                 diaChi = textDiaChi.Text,
                 soDienThoai = textSoDienThoai.Text,
                 email = textEmail.Text,
+                taiKhoan = textTaiKhoan.Text,
+                matKhau = textMatKhau.Text
             };
             int rowsAffected = BacSiDAO.Create(bacSi);
 
             if (rowsAffected > 0)
             {
-                // Hiển thị thông báo hoặc xử lý khi thêm mới thành công
                 MessageBox.Show("Thêm mới thành công");
+                view(); // Refresh the data view
             }
             else
             {
-                // Hiển thị thông báo hoặc xử lý khi thêm mới không thành công
                 MessageBox.Show("Thêm mới không thành công");
             }
         }
 
+
+        //private void btnUpdate_Click(object sender, EventArgs e)
+        //{
+        //    // Lấy ID từ TextBox hoặc từ nguồn khác
+        //    int id = int.Parse(textMaBacSi.Text);
+
+        //    // Tìm kiếm bác sĩ dựa trên ID
+        //    BacSi bacSi = BacSiDAO.Find(id);
+
+        //    // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
+        //    if (bacSi != null)
+        //    {
+        //        // Cập nhật thông tin bác sĩ từ các TextBox
+        //        bacSi.tenBacSi = textTenBacSi.Text;
+        //        bacSi.gioiTinh = radioButtonNam.Checked ? "Nam" : "Nữ";
+        //        bacSi.ngaySinh = dateTimePickerNgaySinh.Value.ToString("yyyy-MM-dd");
+        //        bacSi.diaChi = textDiaChi.Text;
+        //        bacSi.soDienThoai = textSoDienThoai.Text;
+        //        bacSi.email = textEmail.Text;
+
+        //        // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
+        //        int rowsAffected = BacSiDAO.Update(bacSi);
+
+        //        if (rowsAffected > 0)
+        //        {
+        //            MessageBox.Show("Cập nhật thông tin dược sĩ thành công.");
+        //        }
+        //        else
+        //        {
+        //            MessageBox.Show("Cập nhật thông tin dược sĩ thất bại.");
+        //        }
+        //    }
+        //    else
+        //    {
+        //        MessageBox.Show("Không tìm thấy dược sĩ có ID tương ứng.");
+        //    }
+        //}
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // Lấy ID từ TextBox hoặc từ nguồn khác
+            // Lấy ID từ TextBox
             int id = int.Parse(textMaBacSi.Text);
 
             // Tìm kiếm bác sĩ dựa trên ID
@@ -105,24 +208,55 @@ namespace quan_ly_hieu_thuoc.View
                 bacSi.diaChi = textDiaChi.Text;
                 bacSi.soDienThoai = textSoDienThoai.Text;
                 bacSi.email = textEmail.Text;
+                bacSi.taiKhoan = textTaiKhoan.Text;
+                bacSi.matKhau = textMatKhau.Text;
 
                 // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
                 int rowsAffected = BacSiDAO.Update(bacSi);
 
                 if (rowsAffected > 0)
                 {
-                    MessageBox.Show("Cập nhật thông tin dược sĩ thành công.");
+                    MessageBox.Show("Cập nhật thông tin bác sĩ thành công.");
+                    view(); // Refresh the data view
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật thông tin dược sĩ thất bại.");
+                    MessageBox.Show("Cập nhật thông tin bác sĩ thất bại.");
                 }
             }
             else
             {
-                MessageBox.Show("Không tìm thấy dược sĩ có ID tương ứng.");
+                MessageBox.Show("Không tìm thấy bác sĩ có ID tương ứng.");
             }
         }
+
+        //private void dataGridViewBacSi_CellClick(object sender, DataGridViewCellEventArgs e)
+        //{
+        //    DataGridView dataGridView = (DataGridView)sender;
+        //    var currentRow = dataGridView.CurrentRow.Index;
+
+        //    textMaBacSi.Text = dataGridView.Rows[currentRow].Cells[0].Value.ToString();
+        //    textTenBacSi.Text = dataGridView.Rows[currentRow].Cells[1].Value.ToString();
+        //    string gioiTinh = dataGridView.Rows[currentRow].Cells[2].Value.ToString();
+        //    if (gioiTinh == "Nam")
+        //    {
+        //        radioButtonNam.Checked = true;
+        //        radioButtonNu.Checked = false;
+        //    }
+        //    else
+        //    {
+        //        radioButtonNam.Checked = false;
+        //        radioButtonNu.Checked = true;
+        //    }
+        //    DateTime ngaySinh;
+        //    if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells[3].Value.ToString(), out ngaySinh))
+        //    {
+        //        dateTimePickerNgaySinh.Value = ngaySinh;
+        //    }
+        //    textDiaChi.Text = dataGridView.Rows[currentRow].Cells[5].Value.ToString();
+        //    textSoDienThoai.Text = dataGridView.Rows[currentRow].Cells[6].Value.ToString();
+        //    textEmail.Text = dataGridView.Rows[currentRow].Cells[7].Value.ToString();
+        //}
 
         private void dataGridViewBacSi_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -150,6 +284,13 @@ namespace quan_ly_hieu_thuoc.View
             textDiaChi.Text = dataGridView.Rows[currentRow].Cells[5].Value.ToString();
             textSoDienThoai.Text = dataGridView.Rows[currentRow].Cells[6].Value.ToString();
             textEmail.Text = dataGridView.Rows[currentRow].Cells[7].Value.ToString();
+
+            // Load the new fields if they exist in the DataGridView
+            if (dataGridView.Columns.Contains("taiKhoan"))
+                textTaiKhoan.Text = dataGridView.Rows[currentRow].Cells["taiKhoan"].Value?.ToString() ?? "";
+
+            if (dataGridView.Columns.Contains("matKhau"))
+                textMatKhau.Text = dataGridView.Rows[currentRow].Cells["matKhau"].Value?.ToString() ?? "";
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -177,6 +318,23 @@ namespace quan_ly_hieu_thuoc.View
             }
         }
 
+        //private void btnClear_Click(object sender, EventArgs e)
+        //{
+        //    // Xóa nội dung trong các TextBox
+        //    textMaBacSi.Clear();
+        //    textTenBacSi.Clear();
+        //    textDiaChi.Clear();
+        //    textSoDienThoai.Clear();
+        //    textEmail.Clear();
+
+        //    // Xóa trạng thái của RadioButton
+        //    radioButtonNam.Checked = false;
+        //    radioButtonNu.Checked = false;
+
+        //    // Set Datetime về ngày hiện tại
+        //    dateTimePickerNgaySinh.Value = DateTime.Now;
+        //}
+
         private void btnClear_Click(object sender, EventArgs e)
         {
             // Xóa nội dung trong các TextBox
@@ -185,6 +343,8 @@ namespace quan_ly_hieu_thuoc.View
             textDiaChi.Clear();
             textSoDienThoai.Clear();
             textEmail.Clear();
+            textTaiKhoan.Clear();
+            textMatKhau.Clear();
 
             // Xóa trạng thái của RadioButton
             radioButtonNam.Checked = false;
@@ -342,6 +502,12 @@ namespace quan_ly_hieu_thuoc.View
             }
         }
 
+        private void btnImportExcel_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+
         private void button1_Click(object sender, EventArgs e)
         {
             ExportToExcel(dataGridViewBacSi);
@@ -360,6 +526,115 @@ namespace quan_ly_hieu_thuoc.View
         private void textSoDienThoai_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            // Tạo hộp thoại chọn file Excel
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Excel Files|*.xlsx;*.xls",
+                Title = "Chọn file Excel"
+            };
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Đếm số lượng thành công và thất bại
+                    int thanhCong = 0;
+                    int thatBai = 0;
+                    List<string> danhSachLoi = new List<string>();
+
+                    using (var package = new ExcelPackage(new FileInfo(openFileDialog.FileName)))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0]; // Lấy worksheet đầu tiên
+                        int soHang = worksheet.Dimension.Rows;
+
+                        // Bắt đầu từ dòng 2 (giả định dòng 1 là tiêu đề)
+                        for (int hang = 2; hang <= soHang; hang++)
+                        {
+                            try
+                            {
+                                // Đọc dữ liệu từ Excel
+                                string tenBacSi = worksheet.Cells[hang, 1].Value?.ToString();
+                                string gioiTinh = worksheet.Cells[hang, 2].Value?.ToString();
+                                DateTime ngaySinhDate;
+                                DateTime.TryParse(worksheet.Cells[hang, 3].Value?.ToString(), out ngaySinhDate);
+                                string diaChi = worksheet.Cells[hang, 4].Value?.ToString();
+                                string soDienThoai = worksheet.Cells[hang, 5].Value?.ToString();
+                                string email = worksheet.Cells[hang, 6].Value?.ToString();
+                                string taiKhoan = worksheet.Cells[hang, 7].Value?.ToString();
+                                string matKhau = worksheet.Cells[hang, 8].Value?.ToString();
+
+                                // Kiểm tra trường bắt buộc
+                                if (string.IsNullOrEmpty(tenBacSi))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Tên bác sĩ không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Tạo đối tượng BacSi
+                                BacSi bacSi = new BacSi
+                                {
+                                    tenBacSi = tenBacSi,
+                                    gioiTinh = gioiTinh ?? "Nam", // Mặc định là "Nam" nếu giá trị null
+                                    ngaySinh = ngaySinhDate.ToString("yyyy-MM-dd"),
+                                    diaChi = diaChi,
+                                    soDienThoai = soDienThoai,
+                                    email = email,
+                                    taiKhoan = taiKhoan,
+                                    matKhau = matKhau
+                                };
+
+                                // Lưu vào cơ sở dữ liệu
+                                int ketQua = BacSiDAO.Create(bacSi);
+                                if (ketQua > 0)
+                                    thanhCong++;
+                                else
+                                {
+                                    thatBai++;
+                                    danhSachLoi.Add($"Dòng {hang}: Lỗi khi thêm vào cơ sở dữ liệu");
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                thatBai++;
+                                danhSachLoi.Add($"Dòng {hang}: {ex.Message}");
+                            }
+                        }
+                    }
+
+                    // Hiển thị thông báo kết quả
+                    string thongBao = $"Nhập dữ liệu từ Excel hoàn tất.\n\n" +
+                                     $"Nhập thành công: {thanhCong} bác sĩ\n" +
+                                     $"Nhập thất bại: {thatBai} bác sĩ";
+
+                    if (thatBai > 0)
+                    {
+                        thongBao += "\n\nCác lỗi:";
+                        foreach (var loi in danhSachLoi.Take(5)) // Hiển thị 5 lỗi đầu tiên
+                        {
+                            thongBao += "\n- " + loi;
+                        }
+
+                        if (danhSachLoi.Count > 5)
+                            thongBao += $"\n...và {danhSachLoi.Count - 5} lỗi khác";
+                    }
+
+                    MessageBox.Show(thongBao, "Kết quả nhập dữ liệu", MessageBoxButtons.OK,
+                        thatBai > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+
+                    // Cập nhật lại giao diện
+                    view();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập dữ liệu: " + ex.Message, "Lỗi nhập dữ liệu",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }

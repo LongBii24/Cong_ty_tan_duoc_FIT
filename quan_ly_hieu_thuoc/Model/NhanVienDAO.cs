@@ -26,6 +26,9 @@ namespace quan_ly_hieu_thuoc.Model
                         nhanVien.diaChi = reader.GetString(4);
                         nhanVien.soDienThoai = reader.GetString(5);
                         nhanVien.email = reader.GetString(6);
+
+                        nhanVien.taiKhoan = reader.IsDBNull(7) ? null : reader.GetString(7);
+                        nhanVien.matKhau = reader.IsDBNull(8) ? null : reader.GetString(8);
                         list.Add(nhanVien);
                     }
                 }
@@ -55,6 +58,9 @@ namespace quan_ly_hieu_thuoc.Model
                             nhanVien.diaChi = reader.GetString(4);
                             nhanVien.soDienThoai = reader.GetString(5);
                             nhanVien.email = reader.GetString(6);
+
+                            nhanVien.taiKhoan = reader.IsDBNull(7) ? null : reader.GetString(7);
+                            nhanVien.matKhau = reader.IsDBNull(8) ? null : reader.GetString(8);
                             resultList.Add(nhanVien);
                         }
                     }
@@ -86,6 +92,8 @@ namespace quan_ly_hieu_thuoc.Model
                                 item.diaChi = reader.GetString(4);
                                 item.soDienThoai = reader.GetString(5);
                                 item.email = reader.GetString(6);
+                                item.taiKhoan = reader.IsDBNull(7) ? null : reader.GetString(7);
+                                item.matKhau = reader.IsDBNull(8) ? null : reader.GetString(8);
                             }
                         }
                     }
@@ -104,7 +112,7 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("INSERT INTO NhanVien (tenNhanVien, gioiTinh, ngaySinh, diaChi, soDienThoai, email) VALUES (@tenNhanVien, @gioiTinh, @ngaySinh, @diaChi, @soDienThoai, @email)", connection))
+                using (MySqlCommand command = new MySqlCommand("INSERT INTO NhanVien (tenNhanVien, gioiTinh, ngaySinh, diaChi, soDienThoai, email, taiKhoan, matKhau) VALUES (@tenNhanVien, @gioiTinh, @ngaySinh, @diaChi, @soDienThoai, @email, @taiKhoan, @matKhau)", connection))
                 {
                     command.Parameters.AddWithValue("@tenNhanVien", item.tenNhanVien);
                     command.Parameters.AddWithValue("@gioiTinh", item.gioiTinh);
@@ -112,6 +120,8 @@ namespace quan_ly_hieu_thuoc.Model
                     command.Parameters.AddWithValue("@diaChi", item.diaChi);
                     command.Parameters.AddWithValue("@soDienThoai", item.soDienThoai);
                     command.Parameters.AddWithValue("@email", item.email);
+                    command.Parameters.AddWithValue("@taiKhoan", item.taiKhoan ?? (object)DBNull.Value);
+                    command.Parameters.AddWithValue("@matKhau", item.matKhau ?? (object)DBNull.Value);
                     rowAffected = command.ExecuteNonQuery();
                 }
             }
@@ -124,7 +134,7 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("UPDATE NhanVien SET tenNhanVien = @tenNhanVien, gioiTinh = @gioiTinh, ngaySinh = @ngaySinh, diaChi = @diaChi, soDienThoai = @soDienThoai, email = @email WHERE maNhanVien = @maNhanVien", connection))
+                using (MySqlCommand command = new MySqlCommand("UPDATE NhanVien SET tenNhanVien = @tenNhanVien, gioiTinh = @gioiTinh, ngaySinh = @ngaySinh, diaChi = @diaChi, soDienThoai = @soDienThoai, email = @email, taiKhoan = @taiKhoan, matKhau = @matKhau WHERE maNhanVien = @maNhanVien", connection))
                 {
                     command.Parameters.AddWithValue("@tenNhanVien", item.tenNhanVien);
                     command.Parameters.AddWithValue("@gioiTinh", item.gioiTinh);
@@ -133,6 +143,8 @@ namespace quan_ly_hieu_thuoc.Model
                     command.Parameters.AddWithValue("@soDienThoai", item.soDienThoai);
                     command.Parameters.AddWithValue("@email", item.email);
                     command.Parameters.AddWithValue("@maNhanVien", item.maNhanVien);
+                    command.Parameters.AddWithValue("@taiKhoan", item.taiKhoan ?? (object)DBNull.Value);
+                    command.Parameters.AddWithValue("@matKhau", item.matKhau ?? (object)DBNull.Value);
                     rowAffected = command.ExecuteNonQuery();
                 }
             }

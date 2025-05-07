@@ -27,5 +27,7 @@ namespace quan_ly_hieu_thuoc.Model
         public string soDienThoai {  get; set; }
         public string email {  get; set; }
 
+        public string taiKhoan { get; set; }
+        public string matKhau { get; set; }
     }
 }

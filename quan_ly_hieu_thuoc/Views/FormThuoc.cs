@@ -1,4 +1,6 @@
-﻿using quan_ly_hieu_thuoc.Model;
+﻿using OfficeOpenXml.Style;
+using OfficeOpenXml;
+using quan_ly_hieu_thuoc.Model;
 using quanLyHieuThuoc.Model;
 using System;
 using System.Collections.Generic;
@@ -215,8 +217,251 @@ namespace quan_ly_hieu_thuoc.View
             dataGridViewThongTinThuoc.DataSource = searchResults;
         }
 
+        private void ExportToExcel(DataGridView dataGridView)
+        {
+            // Tạo một hộp thoại chọn đường dẫn lưu tệp
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Excel Files|*.xlsx";
+            saveFileDialog.Title = "Chọn đường dẫn lưu tệp Excel";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string filePath = saveFileDialog.FileName;
+
+                // Tạo một tài liệu Excel mới
+                using (ExcelPackage package = new ExcelPackage())
+                {
+                    // Tạo một worksheet mới
+                    ExcelWorksheet worksheet = package.Workbook.Worksheets.Add("DanhSachThuoc");
+
+                    // Thiết lập phông chữ và kích cỡ chữ cho toàn bộ worksheet
+                    var style = worksheet.Cells.Style;
+                    style.Font.Name = "Times New Roman";
+                    style.Font.Size = 13;
+
+                    // Gán giá trị "Danh Sách Thuốc" cho ô merge
+                    worksheet.Cells["A1"].Value = "DANH SÁCH THUỐC";
+                    worksheet.Cells["A1:H1"].Merge = true;
+                    worksheet.Cells["A1:H1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1:H1"].Style.Font.Size = 16;
+                    worksheet.Cells["A1:H1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1:H1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1:H1"].Style.WrapText = true;
+
+                    worksheet.Cells["A2:H2"].Style.Font.Bold = true;
+
+                    // Tạo danh sách các cột cần ẩn
+                    List<string> hiddenColumns = new List<string> { "ngaySanXuatDate", "hanSuDungDate", "maCongTy" };
+
+                    // Tạo mapping giữa vị trí cột trong DataGridView và vị trí cột trong Excel
+                    Dictionary<int, int> columnMapping = new Dictionary<int, int>();
+                    int excelColumnIndex = 1;
+
+                    // Lấy tiêu đề cột từ DataGridView và ghi vào worksheet
+                    for (int i = 0; i < dataGridView.Columns.Count; i++)
+                    {
+                        if (!hiddenColumns.Contains(dataGridView.Columns[i].Name))
+                        {
+                            worksheet.Cells[2, excelColumnIndex].Value = dataGridView.Columns[i].HeaderText;
+                            columnMapping[i] = excelColumnIndex;
+                            excelColumnIndex++;
+                        }
+                    }
+
+                    // Lấy dữ liệu từ DataGridView và ghi vào worksheet
+                    for (int i = 0; i < dataGridView.Rows.Count; i++)
+                    {
+                        excelColumnIndex = 1;
+                        for (int j = 0; j < dataGridView.Columns.Count; j++)
+                        {
+                            if (!hiddenColumns.Contains(dataGridView.Columns[j].Name))
+                            {
+                                worksheet.Cells[i + 3, excelColumnIndex].Value = dataGridView.Rows[i].Cells[j].Value;
+                                excelColumnIndex++;
+                            }
+                        }
+                    }
+
+                    // Tự động điều chỉnh kích thước các cột
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Lưu tài liệu Excel xuống file
+                    package.SaveAs(new FileInfo(filePath));
+
+                    MessageBox.Show("Xuất file Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+
         private void label2_Click(object sender, EventArgs e)
         {
+
+        }
+
+
+
+        private void btnImportExcel_Click_1(object sender, EventArgs e)
+        {
+            // Tạo hộp thoại chọn file Excel
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Excel Files|*.xlsx;*.xls",
+                Title = "Chọn file Excel thuốc"
+            };
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Đếm số lượng nhập thành công và thất bại
+                    int thanhCong = 0;
+                    int thatBai = 0;
+                    List<string> danhSachLoi = new List<string>();
+
+                    using (var package = new ExcelPackage(new FileInfo(openFileDialog.FileName)))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0]; // Lấy worksheet đầu tiên
+                        int soHang = worksheet.Dimension.Rows;
+
+                        // Bắt đầu từ dòng 2 (giả định dòng 1 là tiêu đề)
+                        for (int hang = 2; hang <= soHang; hang++)
+                        {
+                            try
+                            {
+                                // Đọc dữ liệu từ Excel
+                                string tenThuoc = worksheet.Cells[hang, 1].Value?.ToString();
+                                string giaStr = worksheet.Cells[hang, 2].Value?.ToString();
+                                DateTime ngaySanXuat;
+                                DateTime.TryParse(worksheet.Cells[hang, 3].Value?.ToString(), out ngaySanXuat);
+                                DateTime hanSuDung;
+                                DateTime.TryParse(worksheet.Cells[hang, 4].Value?.ToString(), out hanSuDung);
+                                string tenCongTy = worksheet.Cells[hang, 5].Value?.ToString();
+
+                                // Kiểm tra các trường bắt buộc
+                                if (string.IsNullOrEmpty(tenThuoc))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Tên thuốc không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (!int.TryParse(giaStr, out int gia))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Giá không hợp lệ");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (ngaySanXuat == DateTime.MinValue)
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Ngày sản xuất không hợp lệ");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (hanSuDung == DateTime.MinValue)
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Hạn sử dụng không hợp lệ");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Kiểm tra hạn sử dụng phải sau ngày sản xuất
+                                if (hanSuDung <= ngaySanXuat)
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Hạn sử dụng phải sau ngày sản xuất");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Tìm mã công ty dựa trên tên công ty
+                                int maCongTy = -1;
+                                if (!string.IsNullOrEmpty(tenCongTy))
+                                {
+                                    var congTyList = CongTyThuocDAO.List();
+                                    var congTy = congTyList.FirstOrDefault(c => c.tenCongTy.Equals(tenCongTy, StringComparison.OrdinalIgnoreCase));
+
+                                    if (congTy != null)
+                                    {
+                                        maCongTy = congTy.maCongTy;
+                                    }
+                                    else
+                                    {
+                                        danhSachLoi.Add($"Dòng {hang}: Không tìm thấy công ty '{tenCongTy}'");
+                                        thatBai++;
+                                        continue;
+                                    }
+                                }
+                                else
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Tên công ty không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Tạo đối tượng Thuoc
+                                Thuoc thuoc = new Thuoc
+                                {
+                                    tenThuoc = tenThuoc,
+                                    gia = gia,
+                                    ngaySanXuatDate = ngaySanXuat,
+                                    hanSuDungDate = hanSuDung,
+                                    maCongTy = maCongTy
+                                };
+
+                                // Lưu vào cơ sở dữ liệu
+                                int ketQua = ThuocDAO.Create(thuoc);
+                                if (ketQua > 0)
+                                    thanhCong++;
+                                else
+                                {
+                                    thatBai++;
+                                    danhSachLoi.Add($"Dòng {hang}: Lỗi khi thêm vào cơ sở dữ liệu");
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                thatBai++;
+                                danhSachLoi.Add($"Dòng {hang}: {ex.Message}");
+                            }
+                        }
+                    }
+
+                    // Hiển thị thông báo kết quả
+                    string thongBao = $"Nhập dữ liệu thuốc từ Excel hoàn tất.\n\n" +
+                                     $"Nhập thành công: {thanhCong} thuốc\n" +
+                                     $"Nhập thất bại: {thatBai} thuốc";
+
+                    if (thatBai > 0)
+                    {
+                        thongBao += "\n\nCác lỗi:";
+                        foreach (var loi in danhSachLoi.Take(5)) // Hiển thị 5 lỗi đầu tiên
+                        {
+                            thongBao += "\n- " + loi;
+                        }
+
+                        if (danhSachLoi.Count > 5)
+                            thongBao += $"\n...và {danhSachLoi.Count - 5} lỗi khác";
+                    }
+
+                    MessageBox.Show(thongBao, "Kết quả nhập dữ liệu", MessageBoxButtons.OK,
+                        thatBai > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+
+                    // Cập nhật lại giao diện
+                    view();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập dữ liệu: " + ex.Message, "Lỗi nhập dữ liệu",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportToExcel(dataGridViewThongTinThuoc);
 
         }
     }
