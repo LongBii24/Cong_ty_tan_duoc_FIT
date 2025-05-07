@@ -105,110 +105,110 @@ C:\Users\Lenovo\Desktop\QuanLyCTyTanDuoc\quan_ly_hieu_thuoc\quan_ly_hieu_thuoc\o
 C:\Users\Lenovo\Desktop\QuanLyCTyTanDuoc\quan_ly_hieu_thuoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
 C:\Users\Lenovo\Desktop\QuanLyCTyTanDuoc\quan_ly_hieu_thuoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.genruntimeconfig.cache
 C:\Users\Lenovo\Desktop\QuanLyCTyTanDuoc\quan_ly_hieu_thuoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\ref\quan_ly_hieu_thuoc.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.exe
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.deps.json
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.runtimeconfig.json
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Azure.Core.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Azure.Identity.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\BouncyCastle.Crypto.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\BouncyCastle.Cryptography.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.Interfaces.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.System.Drawing.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Google.Protobuf.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\itextsharp.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Compression.LZ4.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Compression.LZ4.Streams.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Hash.xxHash.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Bcl.AsyncInterfaces.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Json.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.Extensions.Msal.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.NativeInterop.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Abstractions.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Logging.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Tokens.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.SqlServer.Server.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Core.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.WinForms.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Wpf.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\MySql.Data.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.IO.Pipelines.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Memory.Data.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Runtime.Caching.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Text.Encodings.Web.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Text.Json.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ZstdSharp.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\de\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\es\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\it\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\msalruntime_arm64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\msalruntime.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\msalruntime_x86.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\WebView2Loader.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\WebView2Loader.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\comerr64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\gssapi64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\k5sprt64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\krb5_64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\krbcc64.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.AssemblyReference.cache
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Properties.Resources.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormDuocSi.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Views.FormChiTietHoaDon.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormCongTyThuoc.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Views.FormHoaDon.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormKhachHang.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.FormLogin.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quanLyHieuThuoc.Views.FormMain.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormNhanVien.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormThuoc.resources
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.GenerateResource.cache
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.AssemblyInfoInputs.cache
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.AssemblyInfo.cs
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.CoreCompileInputs.cache
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.sourcelink.json
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_.5161CAC9.Up2Date
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\refint\quan_ly_hieu_thuoc.dll
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.genruntimeconfig.cache
-C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\ref\quan_ly_hieu_thuoc.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.exe
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.deps.json
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.runtimeconfig.json
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Azure.Core.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Azure.Identity.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\BouncyCastle.Crypto.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\BouncyCastle.Cryptography.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.Interfaces.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\EPPlus.System.Drawing.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Google.Protobuf.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\itextsharp.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Compression.LZ4.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Compression.LZ4.Streams.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\K4os.Hash.xxHash.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Json.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Identity.Client.NativeInterop.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Abstractions.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Logging.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Tokens.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.SqlServer.Server.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Core.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.WinForms.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Wpf.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\MySql.Data.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.IdentityModel.Tokens.Jwt.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.IO.Pipelines.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Memory.Data.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Runtime.Caching.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Text.Encodings.Web.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.Text.Json.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ZstdSharp.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\de\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\es\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\it\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\msalruntime_arm64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\msalruntime.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\msalruntime_x86.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\WebView2Loader.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\WebView2Loader.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\comerr64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\gssapi64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\k5sprt64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\krb5_64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\krbcc64.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.AssemblyReference.cache
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Properties.Resources.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormDuocSi.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Views.FormChiTietHoaDon.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormCongTyThuoc.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Views.FormHoaDon.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormKhachHang.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.FormLogin.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quanLyHieuThuoc.Views.FormMain.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormNhanVien.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.View.FormThuoc.resources
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.GenerateResource.cache
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.GeneratedMSBuildEditorConfig.editorconfig
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.AssemblyInfoInputs.cache
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.AssemblyInfo.cs
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.csproj.CoreCompileInputs.cache
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.sourcelink.json
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_.5161CAC9.Up2Date
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\refint\quan_ly_hieu_thuoc.dll
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.pdb
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.genruntimeconfig.cache
+D:\Học Tập\MTT và HTTT\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\ref\quan_ly_hieu_thuoc.dll
