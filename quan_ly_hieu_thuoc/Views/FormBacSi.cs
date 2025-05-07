@@ -13,6 +13,7 @@ using iTextSharp.text;
 using iTextSharp.text.pdf;
 using System.Windows.Forms;
 using OfficeOpenXml.Style;
+
 namespace quan_ly_hieu_thuoc.View
 {
     public partial class FormDuocSi : Form
@@ -38,6 +39,8 @@ namespace quan_ly_hieu_thuoc.View
             dataGridViewBacSi.Columns["diaChi"].HeaderText = "Địa chỉ";
             dataGridViewBacSi.Columns["soDienThoai"].HeaderText = "Số điện thoại";
             dataGridViewBacSi.Columns["email"].HeaderText = "Email";
+            dataGridViewBacSi.Columns["taiKhoan"].HeaderText = "Tài Khoản";
+            dataGridViewBacSi.Columns["matKhau"].HeaderText = "Mật Khẩu";
 
             // Ẩn cột ngaySinhDate
             dataGridViewBacSi.Columns["ngaySinhDate"].Visible = false;
@@ -72,6 +75,8 @@ namespace quan_ly_hieu_thuoc.View
                 diaChi = textDiaChi.Text,
                 soDienThoai = textSoDienThoai.Text,
                 email = textEmail.Text,
+                taiKhoan = textTaiKhoan.Text,
+                matKhau = textMatKhau.Text
             };
             int rowsAffected = BacSiDAO.Create(bacSi);
 
@@ -105,6 +110,8 @@ namespace quan_ly_hieu_thuoc.View
                 bacSi.diaChi = textDiaChi.Text;
                 bacSi.soDienThoai = textSoDienThoai.Text;
                 bacSi.email = textEmail.Text;
+                bacSi.taiKhoan = textTaiKhoan.Text;
+                bacSi.matKhau = textMatKhau.Text;
 
                 // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
                 int rowsAffected = BacSiDAO.Update(bacSi);
@@ -150,6 +157,12 @@ namespace quan_ly_hieu_thuoc.View
             textDiaChi.Text = dataGridView.Rows[currentRow].Cells[5].Value.ToString();
             textSoDienThoai.Text = dataGridView.Rows[currentRow].Cells[6].Value.ToString();
             textEmail.Text = dataGridView.Rows[currentRow].Cells[7].Value.ToString();
+
+            textTaiKhoan.Text = dataGridView.Rows[currentRow].Cells[8].Value?.ToString() ?? string.Empty;
+            textMatKhau.Text = dataGridView.Rows[currentRow].Cells[9].Value?.ToString() ?? string.Empty;
+
+            //textTaiKhoan.Text = dataGridView.Rows[currentRow].Cells[8].Value.ToString();
+            //textMatKhau.Text = dataGridView.Rows[currentRow].Cells[9].Value.ToString();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -185,6 +198,8 @@ namespace quan_ly_hieu_thuoc.View
             textDiaChi.Clear();
             textSoDienThoai.Clear();
             textEmail.Clear();
+            textTaiKhoan.Clear();
+            textMatKhau.Clear();
 
             // Xóa trạng thái của RadioButton
             radioButtonNam.Checked = false;

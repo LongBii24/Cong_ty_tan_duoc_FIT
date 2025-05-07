@@ -15,10 +15,14 @@ namespace quanLyHieuThuoc.Views
 {
     public partial class FormMain : Form
     {
-        public FormMain()
+        private int userRole;
+        public FormMain(int role)
         {
 
             InitializeComponent();
+            userRole = role;
+            SetupMenuPermissions();
+
 
 
             // Cài đặt sự kiện cho PictureBox
@@ -44,6 +48,27 @@ namespace quanLyHieuThuoc.Views
             pictureBox8.MouseLeave += PictureBox8_MouseLeave;
 
 
+        }
+
+        private void SetupMenuPermissions()
+        {
+            if (userRole == 1) // Nếu là quản lý
+            {
+                
+                bácSĩToolStripMenuItem.Visible = true; 
+                quảnLýHiệuThuốcToolStripMenuItem.Visible = true; 
+                quảnLýKhoToolStripMenuItem.Visible = true;
+                
+            }
+            else if (userRole == 2) // Nếu là bác sĩ
+            {
+                // Chỉ cho phép truy cập vào một số menu
+                bácSĩToolStripMenuItem.Visible = false; // Ẩn không cho bác sĩ
+                quảnLýHiệuThuốcToolStripMenuItem.Visible = true; // Ẩn không cho bác sĩ
+                quảnLýKhoToolStripMenuItem.Visible = true; // Cho phép bác sĩ truy cập
+                                                             
+            }
+            // Thêm điều kiện cho vai trò khác (nếu có)
         }
 
         private void bácSĩToolStripMenuItem1_Click(object sender, EventArgs e)

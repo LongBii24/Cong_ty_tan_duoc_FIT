@@ -31,6 +31,10 @@
             panel1 = new Panel();
             pictureBox1 = new PictureBox();
             groupBox3 = new GroupBox();
+            textMatKhau = new TextBox();
+            textTaiKhoan = new TextBox();
+            label11 = new Label();
+            label10 = new Label();
             textEmail = new TextBox();
             textSoDienThoai = new TextBox();
             label9 = new Label();
@@ -64,10 +68,6 @@
             panel2 = new Panel();
             label1 = new Label();
             textSearch = new TextBox();
-            label10 = new Label();
-            label11 = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
@@ -111,8 +111,8 @@
             // groupBox3
             // 
             groupBox3.BackColor = SystemColors.GradientInactiveCaption;
-            groupBox3.Controls.Add(textBox2);
-            groupBox3.Controls.Add(textBox1);
+            groupBox3.Controls.Add(textMatKhau);
+            groupBox3.Controls.Add(textTaiKhoan);
             groupBox3.Controls.Add(label11);
             groupBox3.Controls.Add(label10);
             groupBox3.Controls.Add(textEmail);
@@ -139,6 +139,39 @@
             groupBox3.TabIndex = 6;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông Tin Chi Tiết";
+            // 
+            // textMatKhau
+            // 
+            textMatKhau.Location = new Point(467, 133);
+            textMatKhau.Name = "textMatKhau";
+            textMatKhau.Size = new Size(215, 27);
+            textMatKhau.TabIndex = 18;
+            textMatKhau.UseSystemPasswordChar = true;
+            // 
+            // textTaiKhoan
+            // 
+            textTaiKhoan.Location = new Point(111, 133);
+            textTaiKhoan.Name = "textTaiKhoan";
+            textTaiKhoan.Size = new Size(215, 27);
+            textTaiKhoan.TabIndex = 17;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(366, 133);
+            label11.Name = "label11";
+            label11.Size = new Size(75, 20);
+            label11.TabIndex = 16;
+            label11.Text = "Mật Khẩu:";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(16, 133);
+            label10.Name = "label10";
+            label10.Size = new Size(76, 20);
+            label10.TabIndex = 15;
+            label10.Text = "Tài Khoản:";
             // 
             // textEmail
             // 
@@ -484,39 +517,6 @@
             textSearch.TabIndex = 1;
             textSearch.TextChanged += textSearch_TextChanged;
             // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(16, 133);
-            label10.Name = "label10";
-            label10.Size = new Size(76, 20);
-            label10.TabIndex = 15;
-            label10.Text = "Tài Khoản:";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(366, 133);
-            label11.Name = "label11";
-            label11.Size = new Size(75, 20);
-            label11.TabIndex = 16;
-            label11.Text = "Mật Khẩu:";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(111, 133);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(215, 27);
-            textBox1.TabIndex = 17;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(467, 133);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(215, 27);
-            textBox2.TabIndex = 18;
-            textBox2.UseSystemPasswordChar = true;
-            // 
             // FormDuocSi
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -584,8 +584,8 @@
         private Panel btnXuatExcel;
         private PictureBox pictureBox1;
         private Button btnExportExcel;
-        private TextBox textBox2;
-        private TextBox textBox1;
+        private TextBox textMatKhau;
+        private TextBox textTaiKhoan;
         private Label label11;
         private Label label10;
     }

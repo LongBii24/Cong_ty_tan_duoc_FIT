@@ -71,22 +71,36 @@ namespace quan_ly_hieu_thuoc
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                string query = "SELECT matKhau FROM quanly WHERE taiKhoan = @taiKhoan";
+                // Truy vấn để lấy mật khẩu và vai trò
+                string query = "SELECT matKhau, role FROM quanly WHERE taiKhoan = @taiKhoan " +
+                               "UNION SELECT matKhau, role FROM bacsi WHERE taiKhoan = @taiKhoan " +
+                               "UNION SELECT matKhau, role FROM nhanvien WHERE taiKhoan = @taiKhoan";
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@taiKhoan", username);
-                    string storedHashedPassword = command.ExecuteScalar() as string;
+                    using (MySqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string storedHashedPassword = reader["matKhau"] as string;
+                            int role = reader.GetInt32(reader.GetOrdinal("role"));
 
-                    if (storedHashedPassword != null && storedHashedPassword == HashPassword(password))
-                    {
-                        FormMain formMain = new FormMain();
-                        formMain.StartPosition = FormStartPosition.CenterScreen;
-                        formMain.Show();
-                        this.Hide();
-                    }
-                    else
-                    {
-                        MessageBox.Show("User or password error!");
+                            if (storedHashedPassword != null && storedHashedPassword == HashPassword(password))
+                            {
+                                FormMain formMain = new FormMain(role); // Chuyển vai trò vào FormMain
+                                formMain.StartPosition = FormStartPosition.CenterScreen;
+                                formMain.Show();
+                                this.Hide();
+                            }
+                            else
+                            {
+                                MessageBox.Show("User or password error!");
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("User or password error!");
+                        }
                     }
                 }
             }
