@@ -87,65 +87,84 @@ namespace quan_ly_hieu_thuoc.View
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
-            // Lấy ID từ TextBox hoặc từ nguồn khác
-            int id = int.Parse(txtMaKH.Text);
-
-            // Tìm kiếm bác sĩ dựa trên ID
-            KhachHang khachHang = KhachHangDAO.Find(id);
-
-            // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
-            if (khachHang != null)
+            if (string.IsNullOrEmpty(txtMaKH.Text))
             {
-                // Cập nhật thông tin bác sĩ từ các TextBox
-                khachHang.tenKhachHang = txtTenKhachHang.Text;
-                khachHang.gioiTinh = chkNam.Checked ? "Nam" : "Nữ";
-                khachHang.ngaySinh = dtpKH.Value.ToString("yyyy-MM-dd");
-                khachHang.diaChi = txtDiaChi.Text;
-                khachHang.soDienThoai = txtSdt.Text;
-                khachHang.email = txtEmail.Text;
+                MessageBox.Show("Vui lòng nhập ID khách hàng để cập nhật.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
 
-                // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
-                int rowsAffected = KhachHangDAO.Update(khachHang);
+            int id;
+            if (int.TryParse(txtMaKH.Text, out id))
+            {
 
-                if (rowsAffected > 0)
+                // Tìm kiếm bác sĩ dựa trên ID
+                KhachHang khachHang = KhachHangDAO.Find(id);
+
+                // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
+                if (khachHang != null)
                 {
-                    MessageBox.Show("Cập nhật thông tin Khách hàng thành công.");
+                    // Cập nhật thông tin bác sĩ từ các TextBox
+                    khachHang.tenKhachHang = txtTenKhachHang.Text;
+                    khachHang.gioiTinh = chkNam.Checked ? "Nam" : "Nữ";
+                    khachHang.ngaySinh = dtpKH.Value.ToString("yyyy-MM-dd");
+                    khachHang.diaChi = txtDiaChi.Text;
+                    khachHang.soDienThoai = txtSdt.Text;
+                    khachHang.email = txtEmail.Text;
+
+                    // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
+                    int rowsAffected = KhachHangDAO.Update(khachHang);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Cập nhật thông tin Khách hàng thành công.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cập nhật thông tin khách hàng thất bại.");
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật thông tin khách hàng thất bại.");
+                    MessageBox.Show("Không tìm thấy khách hàng có ID tương ứng.");
                 }
-            }
-            else
-            {
-                MessageBox.Show("Không tìm thấy khách hàng có ID tương ứng.");
             }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(txtMaKH.Text))
+            {
+                MessageBox.Show("Vui lòng nhập ID khách hàng để xóa.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
 
             // Lấy ID từ TextBox hoặc từ nguồn khác
-            int id = int.Parse(txtMaKH.Text);
-
-            // Xác nhận xóa bác sĩ
-            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa khách hàng này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (result == DialogResult.Yes)
+            int id;
+            if (int.TryParse(txtMaKH.Text, out id))
             {
-                // Gọi hàm Delete để xóa bác sĩ từ CSDL
-                int rowsAffected = KhachHangDAO.Delete(id);
 
-                if (rowsAffected > 0)
+                // Xác nhận xóa bác sĩ
+                DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa khách hàng này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    MessageBox.Show("Xóa thông tin thành công.");
-                    // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    // Gọi hàm Delete để xóa bác sĩ từ CSDL
+                    int rowsAffected = KhachHangDAO.Delete(id);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Xóa thông tin thành công.");
+                        // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    }
+                    else
+                    {
+                        MessageBox.Show("Xóa thông tin thất bại.");
+                    }
                 }
-                else
-                {
-                    MessageBox.Show("Xóa thông tin thất bại.");
-                }
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy khách hàng có ID tương ứng.");
             }
         }
 

@@ -26,26 +26,26 @@ namespace quanLyHieuThuoc.Views
 
 
             // Cài đặt sự kiện cho PictureBox
-            pictureBox2.MouseEnter += PictureBox2_MouseEnter;
-            pictureBox2.MouseLeave += PictureBox2_MouseLeave;
+            btnDuocSi.MouseEnter += btnDuocSi_MouseEnter;
+            btnDuocSi.MouseLeave += btnDuocSi_MouseLeave;
 
-            pictureBox3.MouseEnter += PictureBox3_MouseEnter;
-            pictureBox3.MouseLeave += PictureBox3_MouseLeave;
+            btnNhanVien.MouseEnter += btnNhanVien_MouseEnter;
+            btnNhanVien.MouseLeave += btnNhanVien_MouseLeave;
 
-            pictureBox4.MouseEnter += PictureBox4_MouseEnter;
-            pictureBox4.MouseLeave += PictureBox4_MouseLeave;
+            btnDoiTac.MouseEnter += btnDoiTac_MouseEnter;
+            btnDoiTac.MouseLeave += btnDoiTac_MouseLeave;
 
-            pictureBox5.MouseEnter += PictureBox5_MouseEnter;
-            pictureBox5.MouseLeave += PictureBox5_MouseLeave;
+            btnKhachHang.MouseEnter += btnKhachHang_MouseEnter;
+            btnKhachHang.MouseLeave += btnKhachHang_MouseLeave;
 
-            pictureBox6.MouseEnter += PictureBox6_MouseEnter;
-            pictureBox6.MouseLeave += PictureBox6_MouseLeave;
+            btnKho.MouseEnter += btnKho_MouseEnter;
+            btnKho.MouseLeave += btnKho_MouseLeave;
 
-            pictureBox7.MouseEnter += PictureBox7_MouseEnter;
-            pictureBox7.MouseLeave += PictureBox7_MouseLeave;
+            btnThuoc.MouseEnter += btnThuoc_MouseEnter;
+            btnThuoc.MouseLeave += btnThuoc_MouseLeave;
 
-            pictureBox8.MouseEnter += PictureBox8_MouseEnter;
-            pictureBox8.MouseLeave += PictureBox8_MouseLeave;
+            btnHoaDon.MouseEnter += btnHoaDon_MouseEnter;
+            btnHoaDon.MouseLeave += btnHoaDon_MouseLeave;
 
 
         }
@@ -54,11 +54,11 @@ namespace quanLyHieuThuoc.Views
         {
             if (userRole == 1) // Nếu là quản lý
             {
-                
-                bácSĩToolStripMenuItem.Visible = true; 
-                quảnLýHiệuThuốcToolStripMenuItem.Visible = true; 
+
+                bácSĩToolStripMenuItem.Visible = true;
+                quảnLýHiệuThuốcToolStripMenuItem.Visible = true;
                 quảnLýKhoToolStripMenuItem.Visible = true;
-                
+
             }
             else if (userRole == 2) // Nếu là bác sĩ
             {
@@ -66,7 +66,7 @@ namespace quanLyHieuThuoc.Views
                 bácSĩToolStripMenuItem.Visible = false; // Ẩn không cho bác sĩ
                 quảnLýHiệuThuốcToolStripMenuItem.Visible = true; // Ẩn không cho bác sĩ
                 quảnLýKhoToolStripMenuItem.Visible = true; // Cho phép bác sĩ truy cập
-                                                             
+
             }
             // Thêm điều kiện cho vai trò khác (nếu có)
         }
@@ -219,120 +219,85 @@ namespace quanLyHieuThuoc.Views
 
         }
 
-        private void pictureBox2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox5_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox7_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox8_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void PictureBox2_MouseEnter(object sender, EventArgs e)
+        private void btnDuocSi_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý dược sĩ";
         }
 
-        private void PictureBox2_MouseLeave(object sender, EventArgs e)
+        private void btnDuocSi_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox3_MouseEnter(object sender, EventArgs e)
+        private void btnNhanVien_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý nhân viên";
         }
 
-        private void PictureBox3_MouseLeave(object sender, EventArgs e)
+        private void btnNhanVien_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox4_MouseEnter(object sender, EventArgs e)
+        private void btnDoiTac_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý đối tác";
         }
 
-        private void PictureBox4_MouseLeave(object sender, EventArgs e)
+        private void btnDoiTac_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox5_MouseEnter(object sender, EventArgs e)
+        private void btnKhachHang_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý khách hàng";
         }
 
-        private void PictureBox5_MouseLeave(object sender, EventArgs e)
+        private void btnKhachHang_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox6_MouseEnter(object sender, EventArgs e)
+        private void btnKho_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý kho hàng";
         }
 
-        private void PictureBox6_MouseLeave(object sender, EventArgs e)
+        private void btnKho_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox7_MouseEnter(object sender, EventArgs e)
+        private void btnThuoc_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Quản lý thuốc";
         }
 
-        private void PictureBox7_MouseLeave(object sender, EventArgs e)
+        private void btnThuoc_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
         }
 
-        private void PictureBox8_MouseEnter(object sender, EventArgs e)
+        private void btnHoaDon_MouseEnter(object sender, EventArgs e)
         {
             // Hiển thị tên chức năng khi hover
             textBox1.Text = "Xuất hóa đơn";
         }
 
-        private void PictureBox8_MouseLeave(object sender, EventArgs e)
+        private void btnHoaDon_MouseLeave(object sender, EventArgs e)
         {
             // Xóa tên chức năng khi không còn hover
             textBox1.Text = string.Empty;
@@ -341,6 +306,89 @@ namespace quanLyHieuThuoc.Views
         private void FormMain_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnDuocSi_Click(object sender, EventArgs e)
+        {
+            FormDuocSi newForm = new FormDuocSi();
+
+            this.Hide();
+
+            // dat ra giua man hinh
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
+        }
+
+        private void btnNhanVien_Click(object sender, EventArgs e)
+        {
+            FormNhanVien newForm = new FormNhanVien();
+
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
+        }
+
+        private void btnDoiTac_Click(object sender, EventArgs e)
+        {
+            FormCongTyThuoc newForm = new FormCongTyThuoc();
+
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
+        }
+
+        private void btnKhachHang_Click(object sender, EventArgs e)
+        {
+            FormKhachHang newForm = new FormKhachHang();
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
+        }
+
+        private void btnKho_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnThuoc_Click(object sender, EventArgs e)
+        {
+            FormThuoc newForm = new FormThuoc();
+
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
+        }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            FormHoaDon newForm = new FormHoaDon();
+
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
         }
     }
 }

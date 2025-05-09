@@ -47,28 +47,21 @@
             pictureBox1 = new PictureBox();
             label2 = new Label();
             panel2 = new Panel();
-            pictureBox3 = new PictureBox();
-            pictureBox2 = new PictureBox();
+            btnNhanVien = new Button();
             panel1 = new Panel();
-            pictureBox5 = new PictureBox();
-            pictureBox4 = new PictureBox();
+            btnKhachHang = new Button();
+            btnDoiTac = new Button();
             panel3 = new Panel();
-            pictureBox8 = new PictureBox();
-            pictureBox7 = new PictureBox();
-            pictureBox6 = new PictureBox();
+            btnHoaDon = new Button();
+            btnThuoc = new Button();
+            btnKho = new Button();
             textBox1 = new TextBox();
+            btnDuocSi = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             SuspendLayout();
             // 
             // menuStrip1
@@ -106,21 +99,21 @@
             // bácSĩToolStripMenuItem1
             // 
             bácSĩToolStripMenuItem1.Name = "bácSĩToolStripMenuItem1";
-            bácSĩToolStripMenuItem1.Size = new Size(180, 22);
+            bácSĩToolStripMenuItem1.Size = new Size(128, 22);
             bácSĩToolStripMenuItem1.Text = "Dược sĩ";
             bácSĩToolStripMenuItem1.Click += bácSĩToolStripMenuItem1_Click;
             // 
             // nhânViênToolStripMenuItem
             // 
             nhânViênToolStripMenuItem.Name = "nhânViênToolStripMenuItem";
-            nhânViênToolStripMenuItem.Size = new Size(180, 22);
+            nhânViênToolStripMenuItem.Size = new Size(128, 22);
             nhânViênToolStripMenuItem.Text = "Nhân viên";
             nhânViênToolStripMenuItem.Click += nhânViênToolStripMenuItem_Click;
             // 
             // quảnLýToolStripMenuItem
             // 
             quảnLýToolStripMenuItem.Name = "quảnLýToolStripMenuItem";
-            quảnLýToolStripMenuItem.Size = new Size(180, 22);
+            quảnLýToolStripMenuItem.Size = new Size(128, 22);
             quảnLýToolStripMenuItem.Text = "Quản lý ";
             // 
             // quảnLýHiệuThuốcToolStripMenuItem
@@ -133,14 +126,14 @@
             // côngTyThuốcToolStripMenuItem
             // 
             côngTyThuốcToolStripMenuItem.Name = "côngTyThuốcToolStripMenuItem";
-            côngTyThuốcToolStripMenuItem.Size = new Size(180, 22);
+            côngTyThuốcToolStripMenuItem.Size = new Size(172, 22);
             côngTyThuốcToolStripMenuItem.Text = "Đối tác bán hàng";
             côngTyThuốcToolStripMenuItem.Click += côngTyThuốcToolStripMenuItem_Click;
             // 
             // kháchHàngToolStripMenuItem1
             // 
             kháchHàngToolStripMenuItem1.Name = "kháchHàngToolStripMenuItem1";
-            kháchHàngToolStripMenuItem1.Size = new Size(180, 22);
+            kháchHàngToolStripMenuItem1.Size = new Size(172, 22);
             kháchHàngToolStripMenuItem1.Text = "Khách hàng bán lẻ";
             kháchHàngToolStripMenuItem1.Click += kháchHàngToolStripMenuItem1_Click;
             // 
@@ -155,20 +148,20 @@
             // quảnLýKhoHàngToolStripMenuItem
             // 
             quảnLýKhoHàngToolStripMenuItem.Name = "quảnLýKhoHàngToolStripMenuItem";
-            quảnLýKhoHàngToolStripMenuItem.Size = new Size(180, 22);
+            quảnLýKhoHàngToolStripMenuItem.Size = new Size(168, 22);
             quảnLýKhoHàngToolStripMenuItem.Text = "Quản lý kho hàng";
             // 
             // thôngTinThuốcToolStripMenuItem1
             // 
             thôngTinThuốcToolStripMenuItem1.Name = "thôngTinThuốcToolStripMenuItem1";
-            thôngTinThuốcToolStripMenuItem1.Size = new Size(180, 22);
+            thôngTinThuốcToolStripMenuItem1.Size = new Size(168, 22);
             thôngTinThuốcToolStripMenuItem1.Text = "Thông tin thuốc";
             thôngTinThuốcToolStripMenuItem1.Click += thôngTinThuốcToolStripMenuItem1_Click;
             // 
             // xuấtHóaĐơnToolStripMenuItem
             // 
             xuấtHóaĐơnToolStripMenuItem.Name = "xuấtHóaĐơnToolStripMenuItem";
-            xuấtHóaĐơnToolStripMenuItem.Size = new Size(180, 22);
+            xuấtHóaĐơnToolStripMenuItem.Size = new Size(168, 22);
             xuấtHóaĐơnToolStripMenuItem.Text = "Xuất hóa đơn";
             xuấtHóaĐơnToolStripMenuItem.Click += xuấtHóaĐơnToolStripMenuItem_Click;
             // 
@@ -205,109 +198,105 @@
             // panel2
             // 
             panel2.BackColor = SystemColors.GradientInactiveCaption;
-            panel2.Controls.Add(pictureBox3);
-            panel2.Controls.Add(pictureBox2);
+            panel2.Controls.Add(btnDuocSi);
+            panel2.Controls.Add(btnNhanVien);
             panel2.Location = new Point(153, 128);
             panel2.Name = "panel2";
             panel2.Size = new Size(373, 131);
             panel2.TabIndex = 11;
             // 
-            // pictureBox3
+            // btnNhanVien
             // 
-            pictureBox3.Image = quan_ly_hieu_thuoc.Properties.Resources.nhanvien;
-            pictureBox3.Location = new Point(206, 27);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(87, 91);
-            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox3.TabIndex = 1;
-            pictureBox3.TabStop = false;
-            pictureBox3.Click += pictureBox3_Click;
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.Image = quan_ly_hieu_thuoc.Properties.Resources.bacSi;
-            pictureBox2.Location = new Point(82, 27);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(87, 91);
-            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox2.TabIndex = 0;
-            pictureBox2.TabStop = false;
-            pictureBox2.Click += pictureBox2_Click;
+            btnNhanVien.Cursor = Cursors.Hand;
+            btnNhanVien.FlatStyle = FlatStyle.Popup;
+            btnNhanVien.Image = (Image)resources.GetObject("btnNhanVien.Image");
+            btnNhanVien.Location = new Point(209, 27);
+            btnNhanVien.Name = "btnNhanVien";
+            btnNhanVien.Size = new Size(75, 75);
+            btnNhanVien.TabIndex = 1;
+            btnNhanVien.UseVisualStyleBackColor = true;
+            btnNhanVien.Click += btnNhanVien_Click;
             // 
             // panel1
             // 
             panel1.BackColor = SystemColors.GradientInactiveCaption;
-            panel1.Controls.Add(pictureBox5);
-            panel1.Controls.Add(pictureBox4);
+            panel1.Controls.Add(btnKhachHang);
+            panel1.Controls.Add(btnDoiTac);
             panel1.Location = new Point(153, 275);
             panel1.Name = "panel1";
             panel1.Size = new Size(373, 131);
             panel1.TabIndex = 12;
             // 
-            // pictureBox5
+            // btnKhachHang
             // 
-            pictureBox5.Image = quan_ly_hieu_thuoc.Properties.Resources.khachhang;
-            pictureBox5.Location = new Point(206, 20);
-            pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(87, 91);
-            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox5.TabIndex = 3;
-            pictureBox5.TabStop = false;
-            pictureBox5.Click += pictureBox5_Click;
+            btnKhachHang.Cursor = Cursors.Hand;
+            btnKhachHang.FlatStyle = FlatStyle.Popup;
+            btnKhachHang.Image = (Image)resources.GetObject("btnKhachHang.Image");
+            btnKhachHang.Location = new Point(209, 27);
+            btnKhachHang.Name = "btnKhachHang";
+            btnKhachHang.Size = new Size(75, 75);
+            btnKhachHang.TabIndex = 2;
+            btnKhachHang.UseVisualStyleBackColor = true;
+            btnKhachHang.Click += btnKhachHang_Click;
             // 
-            // pictureBox4
+            // btnDoiTac
             // 
-            pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
-            pictureBox4.Location = new Point(82, 20);
-            pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(87, 91);
-            pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox4.TabIndex = 4;
-            pictureBox4.TabStop = false;
+            btnDoiTac.Cursor = Cursors.Hand;
+            btnDoiTac.FlatStyle = FlatStyle.Popup;
+            btnDoiTac.Image = (Image)resources.GetObject("btnDoiTac.Image");
+            btnDoiTac.Location = new Point(95, 27);
+            btnDoiTac.Name = "btnDoiTac";
+            btnDoiTac.Size = new Size(75, 75);
+            btnDoiTac.TabIndex = 1;
+            btnDoiTac.UseVisualStyleBackColor = true;
+            btnDoiTac.Click += btnDoiTac_Click;
             // 
             // panel3
             // 
             panel3.BackColor = SystemColors.GradientInactiveCaption;
-            panel3.Controls.Add(pictureBox8);
-            panel3.Controls.Add(pictureBox7);
-            panel3.Controls.Add(pictureBox6);
+            panel3.Controls.Add(btnHoaDon);
+            panel3.Controls.Add(btnThuoc);
+            panel3.Controls.Add(btnKho);
             panel3.Location = new Point(153, 424);
             panel3.Name = "panel3";
             panel3.Size = new Size(373, 131);
             panel3.TabIndex = 13;
             // 
-            // pictureBox8
+            // btnHoaDon
             // 
-            pictureBox8.Image = quan_ly_hieu_thuoc.Properties.Resources.hoadon;
-            pictureBox8.Location = new Point(252, 21);
-            pictureBox8.Name = "pictureBox8";
-            pictureBox8.Size = new Size(87, 91);
-            pictureBox8.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox8.TabIndex = 5;
-            pictureBox8.TabStop = false;
-            pictureBox8.Click += pictureBox8_Click;
+            btnHoaDon.Cursor = Cursors.Hand;
+            btnHoaDon.FlatStyle = FlatStyle.Popup;
+            btnHoaDon.Image = (Image)resources.GetObject("btnHoaDon.Image");
+            btnHoaDon.Location = new Point(262, 30);
+            btnHoaDon.Name = "btnHoaDon";
+            btnHoaDon.Size = new Size(75, 75);
+            btnHoaDon.TabIndex = 3;
+            btnHoaDon.UseVisualStyleBackColor = true;
+            btnHoaDon.Click += btnHoaDon_Click;
             // 
-            // pictureBox7
+            // btnThuoc
             // 
-            pictureBox7.Image = quan_ly_hieu_thuoc.Properties.Resources.thuoc;
-            pictureBox7.Location = new Point(142, 21);
-            pictureBox7.Name = "pictureBox7";
-            pictureBox7.Size = new Size(87, 91);
-            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox7.TabIndex = 4;
-            pictureBox7.TabStop = false;
-            pictureBox7.Click += pictureBox7_Click;
+            btnThuoc.Cursor = Cursors.Hand;
+            btnThuoc.FlatStyle = FlatStyle.Popup;
+            btnThuoc.Image = (Image)resources.GetObject("btnThuoc.Image");
+            btnThuoc.Location = new Point(148, 30);
+            btnThuoc.Name = "btnThuoc";
+            btnThuoc.Size = new Size(75, 75);
+            btnThuoc.TabIndex = 2;
+            btnThuoc.UseVisualStyleBackColor = true;
+            btnThuoc.Click += btnThuoc_Click;
             // 
-            // pictureBox6
+            // btnKho
             // 
-            pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
-            pictureBox6.Location = new Point(31, 21);
-            pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(87, 91);
-            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox6.TabIndex = 3;
-            pictureBox6.TabStop = false;
-            pictureBox6.Click += pictureBox6_Click;
+            btnKho.Cursor = Cursors.Hand;
+            btnKho.FlatStyle = FlatStyle.Popup;
+            btnKho.Image = (Image)resources.GetObject("btnKho.Image");
+            btnKho.Location = new Point(33, 30);
+            btnKho.Name = "btnKho";
+            btnKho.Size = new Size(75, 75);
+            btnKho.TabIndex = 1;
+            btnKho.UseVisualStyleBackColor = true;
+            btnKho.Click += btnKho_Click;
             // 
             // textBox1
             // 
@@ -315,6 +304,18 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(112, 23);
             textBox1.TabIndex = 14;
+            // 
+            // btnDuocSi
+            // 
+            btnDuocSi.Cursor = Cursors.Hand;
+            btnDuocSi.FlatStyle = FlatStyle.Popup;
+            btnDuocSi.Image = (Image)resources.GetObject("btnDuocSi.Image");
+            btnDuocSi.Location = new Point(95, 27);
+            btnDuocSi.Name = "btnDuocSi";
+            btnDuocSi.Size = new Size(75, 75);
+            btnDuocSi.TabIndex = 2;
+            btnDuocSi.UseVisualStyleBackColor = true;
+            btnDuocSi.Click += btnDuocSi_Click;
             // 
             // FormMain
             // 
@@ -337,15 +338,8 @@
             menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             panel3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -371,14 +365,14 @@
         private Panel panel2;
         private Panel panel1;
         private Panel panel3;
-        private PictureBox pictureBox2;
-        private PictureBox pictureBox3;
-        private PictureBox pictureBox5;
-        private PictureBox pictureBox4;
-        private PictureBox pictureBox8;
-        private PictureBox pictureBox7;
-        private PictureBox pictureBox6;
         private TextBox textBox1;
         private ToolStripMenuItem quảnLýToolStripMenuItem;
+        private Button btnNhanVien;
+        private Button btnKhachHang;
+        private Button btnDoiTac;
+        private Button btnHoaDon;
+        private Button btnThuoc;
+        private Button btnKho;
+        private Button btnDuocSi;
     }
 }

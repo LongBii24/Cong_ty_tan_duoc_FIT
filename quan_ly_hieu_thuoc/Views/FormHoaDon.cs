@@ -51,6 +51,26 @@ namespace quan_ly_hieu_thuoc.Views
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
+            // Kiểm tra xem có khách hàng nào được chọn không
+            if (comboBoxKhachHang.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn khách hàng.");
+                return;
+            }
+            // Kiểm tra xem có nhân viên nào được chọn không
+            if (comboBoxNhanVien.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên.");
+                return;
+            }
+           
+            // Kiểm tra xem có dược sĩ nào được chọn không
+            if (comboBoxBacSi.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn dược sĩ.");
+                return;
+            }
+
             int maNhanVien = (int)comboBoxNhanVien.SelectedValue;
             int maKhachHang = (int)comboBoxKhachHang.SelectedValue;
             int maBacSi = (int)comboBoxBacSi.SelectedValue;
@@ -155,68 +175,88 @@ namespace quan_ly_hieu_thuoc.Views
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
-            int id = int.Parse(textMaHoaDon.Text);
-
-            // Tìm kiếm bác sĩ dựa trên ID
-            HoaDon hoaDon = HoaDonDAO.Find(id);
-
-            // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
-            if (hoaDon != null)
+            if (string.IsNullOrEmpty(textMaHoaDon.Text))
             {
-                // Cập nhật thông tin bác sĩ từ các TextBox
+                MessageBox.Show("Vui lòng nhập ID hóa đơn để cập nhật.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
 
-                int maNhanVien = (int)comboBoxNhanVien.SelectedValue;
-                int maKhachHang = (int)comboBoxKhachHang.SelectedValue;
-                int maBacSi = (int)comboBoxBacSi.SelectedValue;
-                var ghiChu = textGhiChu.Text;
+            int id;
+            if (int.TryParse(textMaHoaDon.Text, out id))
+            {
 
-                hoaDon.maKhachHang = maKhachHang;
-                hoaDon.maNhanVien = maNhanVien;
-                hoaDon.maBacSi = maBacSi;
-                hoaDon.ghiChu = ghiChu;
-                hoaDon.ngayXuat = dateTimePickerNgayXuat.Value.ToString("yyyy-MM-dd");
+                // Tìm kiếm bác sĩ dựa trên ID
+                HoaDon hoaDon = HoaDonDAO.Find(id);
 
-                // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
-                int rowsAffected = HoaDonDAO.Update(hoaDon);
-
-                if (rowsAffected > 0)
+                // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
+                if (hoaDon != null)
                 {
-                    MessageBox.Show("Cập nhật thông tin hành công.");
+                    // Cập nhật thông tin bác sĩ từ các TextBox
+
+                    int maNhanVien = (int)comboBoxNhanVien.SelectedValue;
+                    int maKhachHang = (int)comboBoxKhachHang.SelectedValue;
+                    int maBacSi = (int)comboBoxBacSi.SelectedValue;
+                    var ghiChu = textGhiChu.Text;
+
+                    hoaDon.maKhachHang = maKhachHang;
+                    hoaDon.maNhanVien = maNhanVien;
+                    hoaDon.maBacSi = maBacSi;
+                    hoaDon.ghiChu = ghiChu;
+                    hoaDon.ngayXuat = dateTimePickerNgayXuat.Value.ToString("yyyy-MM-dd");
+
+                    // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
+                    int rowsAffected = HoaDonDAO.Update(hoaDon);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Cập nhật thông tin hành công.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cập nhật thông tin thất bại.");
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật thông tin thất bại.");
+                    MessageBox.Show("Không tìm thấy ID tương ứng.");
                 }
-            }
-            else
-            {
-                MessageBox.Show("Không tìm thấy ID tương ứng.");
             }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            // Lấy ID từ TextBox hoặc từ nguồn khác
-            int id = int.Parse(textMaHoaDon.Text);
-
-            // Xác 
-            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (result == DialogResult.Yes)
+            if (string.IsNullOrEmpty(textMaHoaDon.Text))
             {
-                // Gọi hàm Delete để xóa bác sĩ từ CSDL
-                int rowsAffected = HoaDonDAO.Delete(id);
+                MessageBox.Show("Vui lòng nhập ID hóa đơn để xóa.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
+            // Lấy ID từ TextBox hoặc từ nguồn khác
+            int id;
+            if (int.TryParse(textMaHoaDon.Text, out id))
+            {
 
-                if (rowsAffected > 0)
+                // Xác 
+                DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    MessageBox.Show("Xóa thông tin công.");
-                    // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    // Gọi hàm Delete để xóa bác sĩ từ CSDL
+                    int rowsAffected = HoaDonDAO.Delete(id);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Xóa thông tin công.");
+                        // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    }
+                    else
+                    {
+                        MessageBox.Show("Xóa thông tin thất bại.");
+                    }
                 }
-                else
-                {
-                    MessageBox.Show("Xóa thông tin thất bại.");
-                }
+            }
+            else
+            {
+                MessageBox.Show("ID không hợp lệ.");
             }
         }
 
@@ -232,15 +272,27 @@ namespace quan_ly_hieu_thuoc.Views
 
         private void btnChiTiet_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(textMaHoaDon.Text))
+            {
+                MessageBox.Show("Vui lòng nhập ID hóa đơn để lấy thông tin chi tiết.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
+            int maHoaDon;
+            if (int.TryParse(textMaHoaDon.Text, out maHoaDon))
+            {
 
-            int maHoaDon = int.Parse(textMaHoaDon.Text);
-            HoaDon item = HoaDonDAO.Find(maHoaDon);
+                HoaDon item = HoaDonDAO.Find(maHoaDon);
 
-            FormChiTietHoaDon formChiTietHoaDon = new FormChiTietHoaDon(item);
-            this.Hide();
-            formChiTietHoaDon.StartPosition = FormStartPosition.CenterScreen;
-            formChiTietHoaDon.ShowDialog();
-            this.Show();
+                FormChiTietHoaDon formChiTietHoaDon = new FormChiTietHoaDon(item);
+                this.Hide();
+                formChiTietHoaDon.StartPosition = FormStartPosition.CenterScreen;
+                formChiTietHoaDon.ShowDialog();
+                this.Show();
+            }
+            else
+            {
+                MessageBox.Show("ID không hợp lệ.");
+            }
         }
 
     }

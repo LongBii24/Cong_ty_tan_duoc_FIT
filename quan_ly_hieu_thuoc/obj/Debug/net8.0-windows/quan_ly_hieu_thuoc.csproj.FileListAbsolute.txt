@@ -215,3 +215,4 @@ C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-win
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
 C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\bin\Debug\net8.0-windows\System.ClientModel.dll
+C:\Users\Lenovo\Desktop\Cong_Ty_Tan_Duoc\quan_ly_hieu_thuoc\obj\Debug\net8.0-windows\quan_ly_hieu_thuoc.Views.FormKhoHang.resources

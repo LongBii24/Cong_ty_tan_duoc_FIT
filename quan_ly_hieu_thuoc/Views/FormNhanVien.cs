@@ -83,38 +83,50 @@ namespace quan_ly_hieu_thuoc.View
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // Lấy ID từ TextBox hoặc từ nguồn khác
-            int id = int.Parse(textMaNhanVien.Text);
-
-            // Tìm kiếm nhân viên dựa trên ID
-            NhanVien nhanVien = NhanVienDAO.Find(id);
-
-            // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
-            if (nhanVien != null)
+            if (string.IsNullOrEmpty(textMaNhanVien.Text))
             {
-                // Cập nhật thông tin bác sĩ từ các TextBox
-                nhanVien.tenNhanVien = textTenNhanVien.Text;
-                nhanVien.gioiTinh = radioButtonNam.Checked ? "Nam" : "Nữ";
-                nhanVien.ngaySinh = dateTimePickerNgaySinh.Value.ToString("yyyy-MM-dd");
-                nhanVien.diaChi = textDiaChi.Text;
-                nhanVien.soDienThoai = textSoDienThoai.Text;
-                nhanVien.email = textEmail.Text;
+                MessageBox.Show("Vui lòng nhập ID nhân viên để cập nhật.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
+            int id;
+            if (int.TryParse(textMaNhanVien.Text, out id))
+            {
 
-                // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
-                int rowsAffected = NhanVienDAO.Update(nhanVien);
 
-                if (rowsAffected > 0)
+                // Tìm kiếm nhân viên dựa trên ID
+                NhanVien nhanVien = NhanVienDAO.Find(id);
+
+                // Kiểm tra xem thông tin bác sĩ đã được tìm thấy hay chưa
+                if (nhanVien != null)
                 {
-                    MessageBox.Show("Cập nhật thông tin bác sĩ thành công.");
+                    // Cập nhật thông tin bác sĩ từ các TextBox
+                    nhanVien.tenNhanVien = textTenNhanVien.Text;
+                    nhanVien.gioiTinh = radioButtonNam.Checked ? "Nam" : "Nữ";
+                    nhanVien.ngaySinh = dateTimePickerNgaySinh.Value.ToString("yyyy-MM-dd");
+                    nhanVien.diaChi = textDiaChi.Text;
+                    nhanVien.soDienThoai = textSoDienThoai.Text;
+                    nhanVien.email = textEmail.Text;
+
+                    // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
+                    int rowsAffected = NhanVienDAO.Update(nhanVien);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Cập nhật thông tin nhân viên thành công.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cập nhật thông tin nhân viên thất bại.");
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật thông tin bác sĩ thất bại.");
+                    MessageBox.Show("Không tìm thấy nhân viên có ID tương ứng.");
                 }
             }
             else
             {
-                MessageBox.Show("Không tìm thấy bác sĩ có ID tương ứng.");
+                MessageBox.Show("Không tìm thấy nhân viên có ID tương ứng.");
             }
         }
 
@@ -148,26 +160,37 @@ namespace quan_ly_hieu_thuoc.View
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            // Lấy ID từ TextBox hoặc từ nguồn khác
-            int id = int.Parse(textMaNhanVien.Text);
-
-            // Xác nhận xóa nhân viên
-            DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa bác sĩ này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (result == DialogResult.Yes)
+            if (string.IsNullOrEmpty(textMaNhanVien.Text))
             {
-                // Gọi hàm Delete để xóa bác sĩ từ CSDL
-                int rowsAffected = NhanVienDAO.Delete(id);
+                MessageBox.Show("Vui lòng nhập ID nhân viên để cập nhật.");
+                return; // Thoát khỏi phương thức nếu không có ID
+            }
+            int id;
+            if (int.TryParse(textMaNhanVien.Text, out id))
+            {
 
-                if (rowsAffected > 0)
+                // Xác nhận xóa nhân viên
+                DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa nhân viên này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    MessageBox.Show("Xóa thông tin công.");
-                    // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    // Gọi hàm Delete để xóa bác sĩ từ CSDL
+                    int rowsAffected = NhanVienDAO.Delete(id);
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Xóa thông tin công.");
+                        // Thực hiện các thao tác khác sau khi xóa thành công                   
+                    }
+                    else
+                    {
+                        MessageBox.Show("Xóa thông tin thất bại.");
+                    }
                 }
-                else
-                {
-                    MessageBox.Show("Xóa thông tin thất bại.");
-                }
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy nhân viên có ID tương ứng.");
             }
         }
 
