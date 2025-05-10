@@ -30,16 +30,19 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormKhoHang));
             panel1 = new Panel();
-            panel2 = new Panel();
-            button1 = new Button();
-            label1 = new Label();
-            textBox1 = new TextBox();
-            label2 = new Label();
-            pictureBox1 = new PictureBox();
             groupBox1 = new GroupBox();
+            dataGridViewKhoHang = new DataGridView();
+            pictureBox1 = new PictureBox();
+            label2 = new Label();
+            panel2 = new Panel();
+            textBox1 = new TextBox();
+            label1 = new Label();
+            button1 = new Button();
             panel1.SuspendLayout();
-            panel2.SuspendLayout();
+            groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewKhoHang).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -55,6 +58,47 @@
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
             // 
+            // groupBox1
+            // 
+            groupBox1.BackColor = SystemColors.GradientInactiveCaption;
+            groupBox1.Controls.Add(dataGridViewKhoHang);
+            groupBox1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            groupBox1.Location = new Point(20, 97);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(820, 294);
+            groupBox1.TabIndex = 4;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Danh sách lô thuốc";
+            // 
+            // dataGridViewKhoHang
+            // 
+            dataGridViewKhoHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewKhoHang.Location = new Point(18, 26);
+            dataGridViewKhoHang.Name = "dataGridViewKhoHang";
+            dataGridViewKhoHang.Size = new Size(786, 251);
+            dataGridViewKhoHang.TabIndex = 0;
+            dataGridViewKhoHang.CellContentClick += dataGridViewKhoHang_CellContentClick;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(1004, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(98, 81);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 3;
+            pictureBox1.TabStop = false;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
+            label2.Location = new Point(778, 24);
+            label2.Name = "label2";
+            label2.Size = new Size(197, 25);
+            label2.TabIndex = 2;
+            label2.Text = "Thông Tin Kho Hàng";
+            // 
             // panel2
             // 
             panel2.BackColor = SystemColors.GradientInactiveCaption;
@@ -64,6 +108,23 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(453, 34);
             panel2.TabIndex = 1;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(65, 7);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(374, 23);
+            textBox1.TabIndex = 1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(3, 7);
+            label1.Name = "label1";
+            label1.Size = new Size(56, 20);
+            label1.TabIndex = 0;
+            label1.Text = "Search:";
             // 
             // button1
             // 
@@ -76,53 +137,6 @@
             button1.Text = "Load Data";
             button1.UseVisualStyleBackColor = false;
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(3, 7);
-            label1.Name = "label1";
-            label1.Size = new Size(56, 20);
-            label1.TabIndex = 0;
-            label1.Text = "Search:";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(65, 7);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(374, 23);
-            textBox1.TabIndex = 1;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label2.Location = new Point(778, 24);
-            label2.Name = "label2";
-            label2.Size = new Size(197, 25);
-            label2.TabIndex = 2;
-            label2.Text = "Thông Tin Kho Hàng";
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(1004, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(98, 81);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 3;
-            pictureBox1.TabStop = false;
-            // 
-            // groupBox1
-            // 
-            groupBox1.BackColor = SystemColors.GradientInactiveCaption;
-            groupBox1.Location = new Point(20, 97);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(791, 294);
-            groupBox1.TabIndex = 4;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Danh sách ";
-            // 
             // FormKhoHang
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -133,9 +147,11 @@
             Text = "FormKhoHang";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewKhoHang).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -149,5 +165,6 @@
         private Label label2;
         private PictureBox pictureBox1;
         private GroupBox groupBox1;
+        private DataGridView dataGridViewKhoHang;
     }
 }

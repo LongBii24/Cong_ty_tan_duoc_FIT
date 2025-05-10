@@ -54,6 +54,10 @@
             panel2 = new Panel();
             label1 = new Label();
             textSearch = new TextBox();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
@@ -69,6 +73,10 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(button4);
+            panel1.Controls.Add(button3);
+            panel1.Controls.Add(button2);
+            panel1.Controls.Add(button1);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(groupBox3);
             panel1.Controls.Add(groupBox2);
@@ -345,6 +353,46 @@
             textSearch.TabIndex = 1;
             textSearch.TextChanged += textSearch_TextChanged;
             // 
+            // button1
+            // 
+            button1.Cursor = Cursors.Hand;
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Location = new Point(514, 328);
+            button1.Name = "button1";
+            button1.Size = new Size(52, 52);
+            button1.TabIndex = 7;
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Cursor = Cursors.Hand;
+            button2.FlatStyle = FlatStyle.Popup;
+            button2.Location = new Point(572, 328);
+            button2.Name = "button2";
+            button2.Size = new Size(52, 52);
+            button2.TabIndex = 8;
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button3
+            // 
+            button3.Cursor = Cursors.Hand;
+            button3.FlatStyle = FlatStyle.Popup;
+            button3.Location = new Point(630, 328);
+            button3.Name = "button3";
+            button3.Size = new Size(52, 52);
+            button3.TabIndex = 9;
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // button4
+            // 
+            button4.Cursor = Cursors.Hand;
+            button4.FlatStyle = FlatStyle.Popup;
+            button4.Location = new Point(688, 328);
+            button4.Name = "button4";
+            button4.Size = new Size(52, 52);
+            button4.TabIndex = 10;
+            button4.UseVisualStyleBackColor = true;
+            // 
             // FormCongTyThuoc
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -398,5 +446,9 @@
         private TextBox textMaCongTy;
         private Label label3;
         private PictureBox pictureBox1;
+        private Button button4;
+        private Button button3;
+        private Button button2;
+        private Button button1;
     }
 }

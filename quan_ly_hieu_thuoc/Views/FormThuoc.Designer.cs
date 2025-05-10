@@ -34,12 +34,8 @@
             groupBox3 = new GroupBox();
             comboBoxCongTy = new ComboBox();
             label10 = new Label();
-            dateTimePickerHanSuDung = new DateTimePicker();
             textGia = new TextBox();
             label9 = new Label();
-            label7 = new Label();
-            dateTimePickerNgaySanXuat = new DateTimePicker();
-            label6 = new Label();
             textTenThuoc = new TextBox();
             label4 = new Label();
             textMaThuoc = new TextBox();
@@ -113,12 +109,8 @@
             groupBox3.BackColor = SystemColors.GradientInactiveCaption;
             groupBox3.Controls.Add(comboBoxCongTy);
             groupBox3.Controls.Add(label10);
-            groupBox3.Controls.Add(dateTimePickerHanSuDung);
             groupBox3.Controls.Add(textGia);
             groupBox3.Controls.Add(label9);
-            groupBox3.Controls.Add(label7);
-            groupBox3.Controls.Add(dateTimePickerNgaySanXuat);
-            groupBox3.Controls.Add(label6);
             groupBox3.Controls.Add(textTenThuoc);
             groupBox3.Controls.Add(label4);
             groupBox3.Controls.Add(textMaThuoc);
@@ -128,7 +120,7 @@
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(3, 2, 3, 2);
-            groupBox3.Size = new Size(1116, 173);
+            groupBox3.Size = new Size(1116, 109);
             groupBox3.TabIndex = 6;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông Tin Chi Tiết";
@@ -136,32 +128,24 @@
             // comboBoxCongTy
             // 
             comboBoxCongTy.FormattingEnabled = true;
-            comboBoxCongTy.Location = new Point(672, 100);
+            comboBoxCongTy.Location = new Point(644, 69);
             comboBoxCongTy.Margin = new Padding(3, 2, 3, 2);
             comboBoxCongTy.Name = "comboBoxCongTy";
-            comboBoxCongTy.Size = new Size(304, 27);
+            comboBoxCongTy.Size = new Size(411, 27);
             comboBoxCongTy.TabIndex = 18;
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new Point(557, 100);
+            label10.Location = new Point(573, 69);
             label10.Name = "label10";
-            label10.Size = new Size(62, 20);
+            label10.Size = new Size(65, 20);
             label10.TabIndex = 17;
-            label10.Text = "Công Ty";
-            // 
-            // dateTimePickerHanSuDung
-            // 
-            dateTimePickerHanSuDung.Location = new Point(672, 60);
-            dateTimePickerHanSuDung.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerHanSuDung.Name = "dateTimePickerHanSuDung";
-            dateTimePickerHanSuDung.Size = new Size(215, 27);
-            dateTimePickerHanSuDung.TabIndex = 15;
+            label10.Text = "Công Ty:";
             // 
             // textGia
             // 
-            textGia.Location = new Point(111, 96);
+            textGia.Location = new Point(641, 29);
             textGia.Margin = new Padding(3, 2, 3, 2);
             textGia.Name = "textGia";
             textGia.Size = new Size(414, 27);
@@ -170,41 +154,15 @@
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(16, 98);
+            label9.Location = new Point(573, 36);
             label9.Name = "label9";
             label9.Size = new Size(34, 20);
             label9.TabIndex = 12;
             label9.Text = "Giá:";
             // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(557, 60);
-            label7.Name = "label7";
-            label7.Size = new Size(97, 20);
-            label7.TabIndex = 9;
-            label7.Text = "Hạn Sử Dụng";
-            // 
-            // dateTimePickerNgaySanXuat
-            // 
-            dateTimePickerNgaySanXuat.Location = new Point(672, 29);
-            dateTimePickerNgaySanXuat.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerNgaySanXuat.Name = "dateTimePickerNgaySanXuat";
-            dateTimePickerNgaySanXuat.Size = new Size(215, 27);
-            dateTimePickerNgaySanXuat.TabIndex = 8;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(556, 29);
-            label6.Name = "label6";
-            label6.Size = new Size(109, 20);
-            label6.TabIndex = 7;
-            label6.Text = "Ngày Sản Xuất:";
-            // 
             // textTenThuoc
             // 
-            textTenThuoc.Location = new Point(111, 58);
+            textTenThuoc.Location = new Point(111, 67);
             textTenThuoc.Margin = new Padding(3, 2, 3, 2);
             textTenThuoc.Name = "textTenThuoc";
             textTenThuoc.Size = new Size(414, 27);
@@ -213,7 +171,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(16, 60);
+            label4.Location = new Point(16, 69);
             label4.Name = "label4";
             label4.Size = new Size(79, 20);
             label4.TabIndex = 2;
@@ -222,7 +180,7 @@
             // textMaThuoc
             // 
             textMaThuoc.Enabled = false;
-            textMaThuoc.Location = new Point(111, 26);
+            textMaThuoc.Location = new Point(111, 35);
             textMaThuoc.Margin = new Padding(3, 2, 3, 2);
             textMaThuoc.Name = "textMaThuoc";
             textMaThuoc.ReadOnly = true;
@@ -232,7 +190,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(16, 27);
+            label3.Location = new Point(16, 36);
             label3.Name = "label3";
             label3.Size = new Size(77, 20);
             label3.TabIndex = 0;
@@ -366,6 +324,7 @@
             dataGridViewThongTinThuoc.Size = new Size(843, 262);
             dataGridViewThongTinThuoc.TabIndex = 0;
             dataGridViewThongTinThuoc.CellClick += dataGridViewThongTinThuoc_CellClick;
+            dataGridViewThongTinThuoc.CellContentClick += dataGridViewThongTinThuoc_CellContentClick;
             // 
             // btnLoad
             // 
@@ -414,7 +373,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1139, 562);
+            ClientSize = new Size(1139, 531);
             Controls.Add(panel1);
             Name = "FormThuoc";
             Text = "FormThongTinThuoc";
@@ -441,9 +400,6 @@
         private GroupBox groupBox3;
         private TextBox textGia;
         private Label label9;
-        private Label label7;
-        private DateTimePicker dateTimePickerNgaySanXuat;
-        private Label label6;
         private TextBox textTenThuoc;
         private Label label4;
         private TextBox textMaThuoc;
@@ -465,7 +421,6 @@
         private TextBox textSearch;
         private Label label2;
         private Label label10;
-        private DateTimePicker dateTimePickerHanSuDung;
         private ComboBox comboBoxCongTy;
         private PictureBox pictureBox1;
     }

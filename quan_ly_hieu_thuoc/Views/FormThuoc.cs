@@ -39,19 +39,21 @@ namespace quan_ly_hieu_thuoc.View
             dataGridViewThongTinThuoc.Columns["maThuoc"].HeaderText = "Mã Thuốc";
             dataGridViewThongTinThuoc.Columns["tenThuoc"].HeaderText = "Tên Thuốc";
             dataGridViewThongTinThuoc.Columns["gia"].HeaderText = "Giá";
-            dataGridViewThongTinThuoc.Columns["ngaySanXuat"].HeaderText = "Ngày Sản Xuất";
-            dataGridViewThongTinThuoc.Columns["hanSuDung"].HeaderText = "Hạn Sử Dụng";
+            //dataGridViewThongTinThuoc.Columns["ngaySanXuat"].HeaderText = "Ngày Sản Xuất";
+            //dataGridViewThongTinThuoc.Columns["hanSuDung"].HeaderText = "Hạn Sử Dụng";
             dataGridViewThongTinThuoc.Columns["CongTyThuoc"].HeaderText = "Tên Công Ty";
 
             // Ẩn cột ngaySanXuatDate và hanSuDungDate
             dataGridViewThongTinThuoc.Columns["ngaySanXuatDate"].Visible = false;
             dataGridViewThongTinThuoc.Columns["maCongTy"].Visible = false;
             dataGridViewThongTinThuoc.Columns["hanSuDungDate"].Visible = false;
+            dataGridViewThongTinThuoc.Columns["hanSuDung"].Visible = false;
+            dataGridViewThongTinThuoc.Columns["ngaySanXuat"].Visible = false;
 
 
             dataGridViewThongTinThuoc.Columns["tenThuoc"].Width = 200;
-            dataGridViewThongTinThuoc.Columns["hanSuDung"].Width = 200;
-            dataGridViewThongTinThuoc.Columns["ngaySanXuat"].Width = 200;
+            //dataGridViewThongTinThuoc.Columns["hanSuDung"].Width = 200;
+            //dataGridViewThongTinThuoc.Columns["ngaySanXuat"].Width = 200;
             dataGridViewThongTinThuoc.Columns["CongTyThuoc"].Width = 350;
 
             // Chỉ cho xem
@@ -78,8 +80,8 @@ namespace quan_ly_hieu_thuoc.View
             {
                 tenThuoc = tenThuoc,
                 gia = gia,
-                ngaySanXuatDate = dateTimePickerNgaySanXuat.Value,
-                hanSuDungDate = dateTimePickerHanSuDung.Value,
+                //ngaySanXuatDate = dateTimePickerNgaySanXuat.Value,
+                //hanSuDungDate = dateTimePickerHanSuDung.Value,
                 maCongTy = maCongTy,
 
 
@@ -113,8 +115,8 @@ namespace quan_ly_hieu_thuoc.View
             {
                 // Cập nhật thông tin thuốc từ các TextBox
                 thongTinThuoc.tenThuoc = textTenThuoc.Text;
-                thongTinThuoc.ngaySanXuat = dateTimePickerNgaySanXuat.Value.ToString("yyyy-MM-dd");
-                thongTinThuoc.hanSuDung = dateTimePickerHanSuDung.Value.ToString("yyyy-MM-dd");
+                //thongTinThuoc.ngaySanXuat = dateTimePickerNgaySanXuat.Value.ToString("yyyy-MM-dd");
+                //thongTinThuoc.hanSuDung = dateTimePickerHanSuDung.Value.ToString("yyyy-MM-dd");
                 thongTinThuoc.gia = int.Parse(textGia.Text);
 
                 // Gọi hàm Update để cập nhật thông tin bác sĩ trong CSDL
@@ -151,16 +153,16 @@ namespace quan_ly_hieu_thuoc.View
             textTenThuoc.Text = dataGridView.Rows[currentRow].Cells["tenThuoc"].Value.ToString();
 
 
-            DateTime ngaySanXuat;
-            if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["ngaySanXuat"].Value.ToString(), out ngaySanXuat))
-            {
-                dateTimePickerNgaySanXuat.Value = ngaySanXuat;
-            }
-            DateTime hanSuDung;
-            if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["hanSuDung"].Value.ToString(), out hanSuDung))
-            {
-                dateTimePickerHanSuDung.Value = hanSuDung;
-            }
+            //DateTime ngaySanXuat;
+            //if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["ngaySanXuat"].Value.ToString(), out ngaySanXuat))
+            //{
+            //    dateTimePickerNgaySanXuat.Value = ngaySanXuat;
+            //}
+            //DateTime hanSuDung;
+            //if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["hanSuDung"].Value.ToString(), out hanSuDung))
+            //{
+            //    dateTimePickerHanSuDung.Value = hanSuDung;
+            //}
             textGia.Text = dataGridView.Rows[currentRow].Cells["gia"].Value.ToString();
 
 
@@ -200,8 +202,8 @@ namespace quan_ly_hieu_thuoc.View
             textGia.Clear();
             comboBoxCongTy.SelectedIndex = -1;
             // Set Datetime về ngày hiện tại
-            dateTimePickerNgaySanXuat.Value = DateTime.Now;
-            dateTimePickerHanSuDung.Value = DateTime.Now;
+            //dateTimePickerNgaySanXuat.Value = DateTime.Now;
+            //dateTimePickerHanSuDung.Value = DateTime.Now;
         }
 
         private void textSearch_TextChanged(object sender, EventArgs e)
@@ -216,6 +218,11 @@ namespace quan_ly_hieu_thuoc.View
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridViewThongTinThuoc_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

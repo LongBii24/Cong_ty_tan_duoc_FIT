@@ -21,5 +21,10 @@ namespace quan_ly_hieu_thuoc.Views
         {
 
         }
+
+        private void dataGridViewKhoHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

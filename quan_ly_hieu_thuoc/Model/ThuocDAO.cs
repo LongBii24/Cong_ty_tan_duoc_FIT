@@ -22,9 +22,9 @@ namespace quan_ly_hieu_thuoc.Model
                         thongTinThuoc.maThuoc = reader.GetInt32(0);
                         thongTinThuoc.tenThuoc = reader.GetString(1);
                         thongTinThuoc.gia = reader.GetInt32(2);
-                        thongTinThuoc.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
-                        thongTinThuoc.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
-                        thongTinThuoc.maCongTy = reader.GetInt32(5);
+                        //thongTinThuoc.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
+                        //thongTinThuoc.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
+                        thongTinThuoc.maCongTy = reader.GetInt32(3);
                         list.Add(thongTinThuoc);
                     }
                 }
@@ -50,9 +50,9 @@ namespace quan_ly_hieu_thuoc.Model
                             thongTinThuoc.maThuoc = reader.GetInt32(0);
                             thongTinThuoc.tenThuoc = reader.GetString(1);
                             thongTinThuoc.gia = reader.GetInt32(2);
-                            thongTinThuoc.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
-                            thongTinThuoc.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
-                            thongTinThuoc.maCongTy = reader.GetInt32(5);
+                            //thongTinThuoc.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
+                            //thongTinThuoc.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
+                            thongTinThuoc.maCongTy = reader.GetInt32(3);
                             resultList.Add(thongTinThuoc);
                         }
                     }
@@ -80,9 +80,9 @@ namespace quan_ly_hieu_thuoc.Model
                                 item.maThuoc = reader.GetInt32(0);
                                 item.tenThuoc = reader.GetString(1);
                                 item.gia = reader.GetInt32(2);
-                                item.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
-                                item.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
-                                item.maCongTy = reader.GetInt32(5);
+                                //item.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
+                                //item.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
+                                item.maCongTy = reader.GetInt32(3);
                             }
                         }
                     }
@@ -101,12 +101,12 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("INSERT INTO Thuoc (tenThuoc, gia, ngaySanXuat, hanSuDung, maCongTy) VALUES (@tenThuoc, @gia, @ngaySanXuat, @hanSuDung, @maCongTy)", connection))
+                using (MySqlCommand command = new MySqlCommand("INSERT INTO Thuoc (tenThuoc, gia, maCongTy) VALUES (@tenThuoc, @gia, @maCongTy)", connection))
                 {
                     command.Parameters.AddWithValue("@tenThuoc", item.tenThuoc);
                     command.Parameters.AddWithValue("@gia", item.gia);
-                    command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
-                    command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
+                    //command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
+                    //command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
                     command.Parameters.AddWithValue("@maCongTy", item.maCongTy);
                     rowAffected = command.ExecuteNonQuery();
                 }
@@ -120,12 +120,12 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("UPDATE Thuoc SET tenThuoc = @tenThuoc, gia = @gia, ngaySanXuat = @ngaySanXuat, hanSuDung = @hanSuDung, maCongTy = @maCongTy WHERE maThuoc = @maThuoc", connection))
+                using (MySqlCommand command = new MySqlCommand("UPDATE Thuoc SET tenThuoc = @tenThuoc, gia = @gia, maCongTy = @maCongTy WHERE maThuoc = @maThuoc", connection))
                 {
                     command.Parameters.AddWithValue("@tenThuoc", item.tenThuoc);
                     command.Parameters.AddWithValue("@gia", item.gia);
-                    command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
-                    command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
+                   // command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
+                   // command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
                     command.Parameters.AddWithValue("@maCongTy", item.maCongTy);
                     command.Parameters.AddWithValue("@maThuoc", item.maThuoc);
                     rowAffected = command.ExecuteNonQuery();
