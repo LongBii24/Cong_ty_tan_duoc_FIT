@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDuocSi));
             panel1 = new Panel();
-            groupBox4 = new GroupBox();
             pictureBox1 = new PictureBox();
             groupBox3 = new GroupBox();
             textMatKhau = new TextBox();
@@ -78,7 +77,6 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(groupBox4);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(groupBox3);
             panel1.Controls.Add(groupBox2);
@@ -89,19 +87,8 @@
             panel1.Location = new Point(10, 9);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1142, 578);
+            panel1.Size = new Size(1142, 597);
             panel1.TabIndex = 0;
-            // 
-            // groupBox4
-            // 
-            groupBox4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            groupBox4.Location = new Point(888, 283);
-            groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(242, 114);
-            groupBox4.TabIndex = 8;
-            groupBox4.TabStop = false;
-            groupBox4.Text = "Chức năng";
-            groupBox4.Enter += groupBox4_Enter;
             // 
             // pictureBox1
             // 
@@ -141,7 +128,7 @@
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(3, 2, 3, 2);
-            groupBox3.Size = new Size(1116, 203);
+            groupBox3.Size = new Size(1116, 177);
             groupBox3.TabIndex = 6;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông Tin Chi Tiết";
@@ -184,7 +171,7 @@
             textEmail.Location = new Point(771, 96);
             textEmail.Margin = new Padding(3, 2, 3, 2);
             textEmail.Name = "textEmail";
-            textEmail.Size = new Size(330, 27);
+            textEmail.Size = new Size(332, 27);
             textEmail.TabIndex = 14;
             // 
             // textSoDienThoai
@@ -330,7 +317,7 @@
             groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(3, 2, 3, 2);
-            groupBox2.Size = new Size(243, 178);
+            groupBox2.Size = new Size(243, 205);
             groupBox2.TabIndex = 5;
             groupBox2.TabStop = false;
             groupBox2.Text = "Chức Năng";
@@ -488,7 +475,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(1163, 578);
+            ClientSize = new Size(1163, 617);
             Controls.Add(panel1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormDuocSi";
@@ -542,7 +529,6 @@
         private TextBox textTaiKhoan;
         private Label label11;
         private Label label10;
-        private GroupBox groupBox4;
         private Button btnCreate;
         private Button btnClear;
         private Button btnDelete;

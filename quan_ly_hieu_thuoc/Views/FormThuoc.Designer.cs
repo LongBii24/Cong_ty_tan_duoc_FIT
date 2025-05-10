@@ -145,10 +145,10 @@
             // 
             // textGia
             // 
-            textGia.Location = new Point(641, 29);
+            textGia.Location = new Point(644, 29);
             textGia.Margin = new Padding(3, 2, 3, 2);
             textGia.Name = "textGia";
-            textGia.Size = new Size(414, 27);
+            textGia.Size = new Size(411, 27);
             textGia.TabIndex = 14;
             // 
             // label9

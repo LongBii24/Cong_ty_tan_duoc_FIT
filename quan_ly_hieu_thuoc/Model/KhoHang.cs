@@ -9,6 +9,7 @@ namespace quan_ly_hieu_thuoc.Model
 {
     public class KhoHang : Thuoc
     {
+        public int maLoThuoc { get; set; }
         public int soLuong { get; set; } // Số lượng trong kho
         public string nguoiThucHien { get; set; }
         public int maNhanVien { get; set; }
@@ -16,6 +17,9 @@ namespace quan_ly_hieu_thuoc.Model
 
         public int maBacSi { get; set; }
         public BacSi BacSi { get; set; }
+
+        public string tenNhanVien2 { get; set; }
+        public string tenBacSi2 { get; set; }
         public DateTime ngayNhapKhoString { get; set; }
         public string ngayNhapKho
         {

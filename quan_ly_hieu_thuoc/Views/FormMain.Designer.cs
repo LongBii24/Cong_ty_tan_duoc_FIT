@@ -47,6 +47,7 @@
             pictureBox1 = new PictureBox();
             label2 = new Label();
             panel2 = new Panel();
+            btnDuocSi = new Button();
             btnNhanVien = new Button();
             panel1 = new Panel();
             btnKhachHang = new Button();
@@ -56,7 +57,6 @@
             btnThuoc = new Button();
             btnKho = new Button();
             textBox1 = new TextBox();
-            btnDuocSi = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
@@ -205,6 +205,18 @@
             panel2.Size = new Size(373, 131);
             panel2.TabIndex = 11;
             // 
+            // btnDuocSi
+            // 
+            btnDuocSi.Cursor = Cursors.Hand;
+            btnDuocSi.FlatStyle = FlatStyle.Popup;
+            btnDuocSi.Image = (Image)resources.GetObject("btnDuocSi.Image");
+            btnDuocSi.Location = new Point(95, 27);
+            btnDuocSi.Name = "btnDuocSi";
+            btnDuocSi.Size = new Size(75, 75);
+            btnDuocSi.TabIndex = 2;
+            btnDuocSi.UseVisualStyleBackColor = true;
+            btnDuocSi.Click += btnDuocSi_Click;
+            // 
             // btnNhanVien
             // 
             btnNhanVien.Cursor = Cursors.Hand;
@@ -220,8 +232,8 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.GradientInactiveCaption;
-            panel1.Controls.Add(btnKhachHang);
             panel1.Controls.Add(btnDoiTac);
+            panel1.Controls.Add(btnKhachHang);
             panel1.Location = new Point(153, 275);
             panel1.Name = "panel1";
             panel1.Size = new Size(373, 131);
@@ -254,9 +266,9 @@
             // panel3
             // 
             panel3.BackColor = SystemColors.GradientInactiveCaption;
+            panel3.Controls.Add(btnKho);
             panel3.Controls.Add(btnHoaDon);
             panel3.Controls.Add(btnThuoc);
-            panel3.Controls.Add(btnKho);
             panel3.Location = new Point(153, 424);
             panel3.Name = "panel3";
             panel3.Size = new Size(373, 131);
@@ -267,7 +279,7 @@
             btnHoaDon.Cursor = Cursors.Hand;
             btnHoaDon.FlatStyle = FlatStyle.Popup;
             btnHoaDon.Image = (Image)resources.GetObject("btnHoaDon.Image");
-            btnHoaDon.Location = new Point(262, 30);
+            btnHoaDon.Location = new Point(263, 26);
             btnHoaDon.Name = "btnHoaDon";
             btnHoaDon.Size = new Size(75, 75);
             btnHoaDon.TabIndex = 3;
@@ -279,7 +291,7 @@
             btnThuoc.Cursor = Cursors.Hand;
             btnThuoc.FlatStyle = FlatStyle.Popup;
             btnThuoc.Image = (Image)resources.GetObject("btnThuoc.Image");
-            btnThuoc.Location = new Point(148, 30);
+            btnThuoc.Location = new Point(149, 26);
             btnThuoc.Name = "btnThuoc";
             btnThuoc.Size = new Size(75, 75);
             btnThuoc.TabIndex = 2;
@@ -291,7 +303,7 @@
             btnKho.Cursor = Cursors.Hand;
             btnKho.FlatStyle = FlatStyle.Popup;
             btnKho.Image = (Image)resources.GetObject("btnKho.Image");
-            btnKho.Location = new Point(33, 30);
+            btnKho.Location = new Point(35, 26);
             btnKho.Name = "btnKho";
             btnKho.Size = new Size(75, 75);
             btnKho.TabIndex = 1;
@@ -305,30 +317,18 @@
             textBox1.Size = new Size(112, 23);
             textBox1.TabIndex = 14;
             // 
-            // btnDuocSi
-            // 
-            btnDuocSi.Cursor = Cursors.Hand;
-            btnDuocSi.FlatStyle = FlatStyle.Popup;
-            btnDuocSi.Image = (Image)resources.GetObject("btnDuocSi.Image");
-            btnDuocSi.Location = new Point(95, 27);
-            btnDuocSi.Name = "btnDuocSi";
-            btnDuocSi.Size = new Size(75, 75);
-            btnDuocSi.TabIndex = 2;
-            btnDuocSi.UseVisualStyleBackColor = true;
-            btnDuocSi.Click += btnDuocSi_Click;
-            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(682, 636);
             Controls.Add(textBox1);
-            Controls.Add(panel3);
-            Controls.Add(panel1);
-            Controls.Add(panel2);
             Controls.Add(label2);
             Controls.Add(pictureBox1);
             Controls.Add(menuStrip1);
+            Controls.Add(panel1);
+            Controls.Add(panel3);
+            Controls.Add(panel2);
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormMain";

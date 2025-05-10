@@ -58,6 +58,8 @@ namespace quanLyHieuThuoc.Views
                 bácSĩToolStripMenuItem.Visible = true;
                 quảnLýHiệuThuốcToolStripMenuItem.Visible = true;
                 quảnLýKhoToolStripMenuItem.Visible = true;
+                
+               
 
             }
             else if (userRole == 2) // Nếu là bác sĩ
@@ -66,6 +68,8 @@ namespace quanLyHieuThuoc.Views
                 bácSĩToolStripMenuItem.Visible = false; // Ẩn không cho bác sĩ
                 quảnLýHiệuThuốcToolStripMenuItem.Visible = true; // Ẩn không cho bác sĩ
                 quảnLýKhoToolStripMenuItem.Visible = true; // Cho phép bác sĩ truy cập
+                panel2.Visible = false;
+            
 
             }
             // Thêm điều kiện cho vai trò khác (nếu có)

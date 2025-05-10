@@ -152,17 +152,6 @@ namespace quan_ly_hieu_thuoc.View
             textMaThuoc.Text = dataGridView.Rows[currentRow].Cells["maThuoc"].Value.ToString();
             textTenThuoc.Text = dataGridView.Rows[currentRow].Cells["tenThuoc"].Value.ToString();
 
-
-            //DateTime ngaySanXuat;
-            //if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["ngaySanXuat"].Value.ToString(), out ngaySanXuat))
-            //{
-            //    dateTimePickerNgaySanXuat.Value = ngaySanXuat;
-            //}
-            //DateTime hanSuDung;
-            //if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells["hanSuDung"].Value.ToString(), out hanSuDung))
-            //{
-            //    dateTimePickerHanSuDung.Value = hanSuDung;
-            //}
             textGia.Text = dataGridView.Rows[currentRow].Cells["gia"].Value.ToString();
 
 
