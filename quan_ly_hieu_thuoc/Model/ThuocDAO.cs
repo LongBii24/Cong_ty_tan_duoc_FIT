@@ -53,6 +53,14 @@ namespace quan_ly_hieu_thuoc.Model
                             //thongTinThuoc.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
                             //thongTinThuoc.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
                             thongTinThuoc.maCongTy = reader.GetInt32(3);
+                            // Đọc dữ liệu hình ảnh nếu có
+                            if (!reader.IsDBNull(4))
+                            {
+                                // Đọc kích thước dữ liệu hình ảnh
+                                long length = reader.GetBytes(4, 0, null, 0, 0);
+                                thongTinThuoc.hinhAnhData = new byte[length];
+                                reader.GetBytes(4, 0, thongTinThuoc.hinhAnhData, 0, (int)length);
+                            }
                             resultList.Add(thongTinThuoc);
                         }
                     }
@@ -83,6 +91,14 @@ namespace quan_ly_hieu_thuoc.Model
                                 //item.ngaySanXuat = reader.GetDateTime(3).ToString("yyyy-MM-dd");
                                 //item.hanSuDung = reader.GetDateTime(4).ToString("yyyy-MM-dd");
                                 item.maCongTy = reader.GetInt32(3);
+                                // Đọc dữ liệu hình ảnh nếu có
+                                if (!reader.IsDBNull(4))
+                                {
+                                    // Đọc kích thước dữ liệu hình ảnh
+                                    long length = reader.GetBytes(4, 0, null, 0, 0);
+                                    item.hinhAnhData = new byte[length];
+                                    reader.GetBytes(4, 0, item.hinhAnhData, 0, (int)length);
+                                }
                             }
                         }
                     }
@@ -101,13 +117,20 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("INSERT INTO Thuoc (tenThuoc, gia, maCongTy) VALUES (@tenThuoc, @gia, @maCongTy)", connection))
+                using (MySqlCommand command = new MySqlCommand("INSERT INTO Thuoc (tenThuoc, gia, maCongTy, hinhAnhData) VALUES (@tenThuoc, @gia, @maCongTy, @hinhAnhData)", connection))
                 {
                     command.Parameters.AddWithValue("@tenThuoc", item.tenThuoc);
                     command.Parameters.AddWithValue("@gia", item.gia);
                     //command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
                     //command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
                     command.Parameters.AddWithValue("@maCongTy", item.maCongTy);
+                    // Thêm tham số cho hình ảnh
+                    if (item.hinhAnhData != null)
+                        command.Parameters.AddWithValue("@hinhAnhData", item.hinhAnhData);
+                    else
+                        command.Parameters.AddWithValue("@hinhAnhData", DBNull.Value);
+
+
                     rowAffected = command.ExecuteNonQuery();
                 }
             }
@@ -120,14 +143,20 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
-                using (MySqlCommand command = new MySqlCommand("UPDATE Thuoc SET tenThuoc = @tenThuoc, gia = @gia, maCongTy = @maCongTy WHERE maThuoc = @maThuoc", connection))
+                using (MySqlCommand command = new MySqlCommand("UPDATE Thuoc SET tenThuoc = @tenThuoc, gia = @gia, maCongTy = @maCongTy, hinhAnhData = @hinhAnhData WHERE maThuoc = @maThuoc", connection))
                 {
                     command.Parameters.AddWithValue("@tenThuoc", item.tenThuoc);
                     command.Parameters.AddWithValue("@gia", item.gia);
-                   // command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
-                   // command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
+                    // command.Parameters.AddWithValue("@ngaySanXuat", item.ngaySanXuat);
+                    // command.Parameters.AddWithValue("@hanSuDung", item.hanSuDung);
                     command.Parameters.AddWithValue("@maCongTy", item.maCongTy);
                     command.Parameters.AddWithValue("@maThuoc", item.maThuoc);
+                    // Thêm tham số cho hình ảnh
+                    if (item.hinhAnhData != null)
+                        command.Parameters.AddWithValue("@hinhAnhData", item.hinhAnhData);
+                    else
+                        command.Parameters.AddWithValue("@hinhAnhData", DBNull.Value);
+
                     rowAffected = command.ExecuteNonQuery();
                 }
             }

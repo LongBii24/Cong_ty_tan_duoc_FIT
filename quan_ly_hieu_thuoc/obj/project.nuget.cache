@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "N360UetMAAA=",
+  "dgSpecHash": "yQLs7UwaXYQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Lenovo\\Desktop\\Cong_Ty_Tan_Duoc\\quan_ly_hieu_thuoc\\quan_ly_hieu_thuoc.csproj",
+  "projectFilePath": "C:\\Users\\Lenovo\\Desktop\\nam 4\\Ki_2\\pj dump\\project\\Cong_Ty_Tan_Duoc\\quan_ly_hieu_thuoc\\quan_ly_hieu_thuoc.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Lenovo\\.nuget\\packages\\azure.core\\1.46.0\\azure.core.1.46.0.nupkg.sha512",
     "C:\\Users\\Lenovo\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

@@ -28,7 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormKhachHang));
             panel1 = new Panel();
+            groupBox2 = new GroupBox();
+            btnImportExcel = new Button();
+            btnExportExcel = new Button();
+            btnClear = new Button();
+            btnDelete = new Button();
+            btnUpdate = new Button();
+            btnCreate = new Button();
             label2 = new Label();
             pictureBox1 = new PictureBox();
             groupBox3 = new GroupBox();
@@ -47,11 +55,6 @@
             label4 = new Label();
             txtMaKH = new TextBox();
             label3 = new Label();
-            groupBox2 = new GroupBox();
-            btnInsert = new Button();
-            btnClear = new Button();
-            btnDelete = new Button();
-            btnUpdate = new Button();
             groupBox1 = new GroupBox();
             dataGridViewKH = new DataGridView();
             panel2 = new Panel();
@@ -59,9 +62,9 @@
             label1 = new Label();
             btnLoadData = new Button();
             panel1.SuspendLayout();
+            groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
-            groupBox2.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewKH).BeginInit();
             panel2.SuspendLayout();
@@ -69,10 +72,10 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(groupBox2);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(groupBox3);
-            panel1.Controls.Add(groupBox2);
             panel1.Controls.Add(groupBox1);
             panel1.Controls.Add(panel2);
             panel1.Controls.Add(btnLoadData);
@@ -81,6 +84,96 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1162, 557);
             panel1.TabIndex = 0;
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(btnImportExcel);
+            groupBox2.Controls.Add(btnExportExcel);
+            groupBox2.Controls.Add(btnClear);
+            groupBox2.Controls.Add(btnDelete);
+            groupBox2.Controls.Add(btnUpdate);
+            groupBox2.Controls.Add(btnCreate);
+            groupBox2.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            groupBox2.Location = new Point(876, 107);
+            groupBox2.Margin = new Padding(3, 2, 3, 2);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Padding = new Padding(3, 2, 3, 2);
+            groupBox2.Size = new Size(243, 178);
+            groupBox2.TabIndex = 8;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Chức Năng";
+            // 
+            // btnImportExcel
+            // 
+            btnImportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnImportExcel.Location = new Point(28, 133);
+            btnImportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnImportExcel.Name = "btnImportExcel";
+            btnImportExcel.Size = new Size(184, 28);
+            btnImportExcel.TabIndex = 11;
+            btnImportExcel.Text = "Import Excel";
+            btnImportExcel.UseVisualStyleBackColor = false;
+            btnImportExcel.Click += btnImportExcel_Click;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnExportExcel.Location = new Point(28, 100);
+            btnExportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(184, 28);
+            btnExportExcel.TabIndex = 0;
+            btnExportExcel.Text = "Export to Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.Click += btnExportExcel_Click;
+            // 
+            // btnClear
+            // 
+            btnClear.Cursor = Cursors.Hand;
+            btnClear.FlatStyle = FlatStyle.Popup;
+            btnClear.Image = (Image)resources.GetObject("btnClear.Image");
+            btnClear.Location = new Point(180, 37);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(52, 52);
+            btnClear.TabIndex = 10;
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click_1;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Cursor = Cursors.Hand;
+            btnDelete.FlatStyle = FlatStyle.Popup;
+            btnDelete.Image = (Image)resources.GetObject("btnDelete.Image");
+            btnDelete.Location = new Point(122, 37);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(52, 52);
+            btnDelete.TabIndex = 9;
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click_1;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.Cursor = Cursors.Hand;
+            btnUpdate.FlatStyle = FlatStyle.Popup;
+            btnUpdate.Image = (Image)resources.GetObject("btnUpdate.Image");
+            btnUpdate.Location = new Point(64, 37);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(52, 52);
+            btnUpdate.TabIndex = 8;
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click_1;
+            // 
+            // btnCreate
+            // 
+            btnCreate.Cursor = Cursors.Hand;
+            btnCreate.FlatStyle = FlatStyle.Popup;
+            btnCreate.Image = (Image)resources.GetObject("btnCreate.Image");
+            btnCreate.Location = new Point(6, 37);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(52, 52);
+            btnCreate.TabIndex = 7;
+            btnCreate.UseVisualStyleBackColor = true;
+            btnCreate.Click += btnCreate_Click;
             // 
             // label2
             // 
@@ -265,74 +358,6 @@
             label3.TabIndex = 0;
             label3.Text = "Mã Khách Hàng :";
             // 
-            // groupBox2
-            // 
-            groupBox2.Controls.Add(btnInsert);
-            groupBox2.Controls.Add(btnClear);
-            groupBox2.Controls.Add(btnDelete);
-            groupBox2.Controls.Add(btnUpdate);
-            groupBox2.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            groupBox2.Location = new Point(872, 142);
-            groupBox2.Margin = new Padding(3, 2, 3, 2);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Padding = new Padding(3, 2, 3, 2);
-            groupBox2.Size = new Size(258, 155);
-            groupBox2.TabIndex = 4;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Chức Năng";
-            // 
-            // btnInsert
-            // 
-            btnInsert.BackColor = SystemColors.GradientInactiveCaption;
-            btnInsert.FlatAppearance.MouseOverBackColor = Color.LightCoral;
-            btnInsert.Location = new Point(27, 45);
-            btnInsert.Margin = new Padding(3, 2, 3, 2);
-            btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(90, 28);
-            btnInsert.TabIndex = 5;
-            btnInsert.Text = "Insert";
-            btnInsert.UseVisualStyleBackColor = false;
-            btnInsert.Click += btnInsert_Click;
-            // 
-            // btnClear
-            // 
-            btnClear.BackColor = SystemColors.GradientInactiveCaption;
-            btnClear.FlatAppearance.MouseOverBackColor = Color.LightCoral;
-            btnClear.Location = new Point(142, 94);
-            btnClear.Margin = new Padding(3, 2, 3, 2);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(90, 28);
-            btnClear.TabIndex = 3;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
-            btnClear.Click += btnClear_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = SystemColors.GradientInactiveCaption;
-            btnDelete.FlatAppearance.MouseOverBackColor = Color.LightCoral;
-            btnDelete.Location = new Point(27, 94);
-            btnDelete.Margin = new Padding(3, 2, 3, 2);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(90, 28);
-            btnDelete.TabIndex = 2;
-            btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.BackColor = SystemColors.GradientInactiveCaption;
-            btnUpdate.FlatAppearance.MouseOverBackColor = Color.LightCoral;
-            btnUpdate.Location = new Point(142, 45);
-            btnUpdate.Margin = new Padding(3, 2, 3, 2);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(90, 28);
-            btnUpdate.TabIndex = 1;
-            btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = false;
-            btnUpdate.Click += btnUpdate_Click;
-            // 
             // groupBox1
             // 
             groupBox1.BackColor = SystemColors.GradientInactiveCaption;
@@ -408,13 +433,13 @@
             Controls.Add(panel1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormKhachHang";
-            Text = "FormKhachHang";
+            Text = "Thông tin khách hàng";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            groupBox2.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewKH).EndInit();
             panel2.ResumeLayout(false);
@@ -431,10 +456,6 @@
         private TextBox txtLoadData;
         private GroupBox groupBox1;
         private DataGridView dataGridViewKH;
-        private GroupBox groupBox2;
-        private Button btnClear;
-        private Button btnDelete;
-        private Button btnUpdate;
         private GroupBox groupBox3;
         private TextBox txtMaKH;
         private Label label3;
@@ -451,8 +472,14 @@
         private Label label9;
         private TextBox txtSdt;
         private Label label8;
-        private Button btnInsert;
         private PictureBox pictureBox1;
         private Label label2;
+        private GroupBox groupBox2;
+        private Button btnImportExcel;
+        private Button btnExportExcel;
+        private Button btnClear;
+        private Button btnDelete;
+        private Button btnUpdate;
+        private Button btnCreate;
     }
 }

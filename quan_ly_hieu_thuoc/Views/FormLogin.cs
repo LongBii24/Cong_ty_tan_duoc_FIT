@@ -72,9 +72,9 @@ namespace quan_ly_hieu_thuoc
             {
                 connection.Open();
                 // Truy vấn để lấy mật khẩu và vai trò
-                string query = "SELECT matKhau, role FROM quanly WHERE taiKhoan = @taiKhoan " +
-                               "UNION SELECT matKhau, role FROM bacsi WHERE taiKhoan = @taiKhoan " +
-                               "UNION SELECT matKhau, role FROM nhanvien WHERE taiKhoan = @taiKhoan";
+                string query = "SELECT taiKhoan, matKhau, role FROM quanly WHERE taiKhoan = @taiKhoan " +
+                               "UNION SELECT taiKhoan, matKhau, role FROM bacsi WHERE taiKhoan = @taiKhoan " +
+                               "UNION SELECT taiKhoan, matKhau, role FROM nhanvien WHERE taiKhoan = @taiKhoan";
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@taiKhoan", username);
@@ -84,22 +84,24 @@ namespace quan_ly_hieu_thuoc
                         {
                             string storedHashedPassword = reader["matKhau"] as string;
                             int role = reader.GetInt32(reader.GetOrdinal("role"));
+                            string taiKhoan = reader.GetString(reader.GetOrdinal("taiKhoan"));
 
                             if (storedHashedPassword != null && storedHashedPassword == HashPassword(password))
                             {
-                                FormMain formMain = new FormMain(role); // Chuyển vai trò vào FormMain
+                                FormMain formMain = new FormMain(role, taiKhoan); // Chuyển vai trò vào FormMain
+
                                 formMain.StartPosition = FormStartPosition.CenterScreen;
                                 formMain.Show();
                                 this.Hide();
                             }
                             else
                             {
-                                MessageBox.Show("User or password error!");
+                                MessageBox.Show("Sai tên tài khoản hoặc mật khẩu!");
                             }
                         }
                         else
                         {
-                            MessageBox.Show("User or password error!");
+                            MessageBox.Show("Sai tên tài khoản hoặc mật khẩu!");
                         }
                     }
                 }
@@ -158,6 +160,13 @@ namespace quan_ly_hieu_thuoc
         private void passText_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnHelp_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("1. Nếu bạn quên mật khẩu hoặc tên tài khoản, hãy liên hệ với quản lý gần nhất để lấy lại!" +
+                            "                                                                                         " +
+                            "2. Nếu bạn chưa có tài khoản, hãy liên hệ với quản lý gần nhất để thiết lập tài khoản mới!");
         }
     }
 }

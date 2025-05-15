@@ -30,6 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormCongTyThuoc));
             panel1 = new Panel();
+            groupBox2 = new GroupBox();
+            btnImportExcel = new Button();
+            btnExportExcel = new Button();
+            btnClear = new Button();
+            btnDelete = new Button();
+            btnUpdate = new Button();
+            btnCreate = new Button();
             pictureBox1 = new PictureBox();
             groupBox3 = new GroupBox();
             textMaCongTy = new TextBox();
@@ -38,15 +45,6 @@
             label8 = new Label();
             textTenCongTy = new TextBox();
             label4 = new Label();
-            groupBox2 = new GroupBox();
-            panel6 = new Panel();
-            btnClear = new Button();
-            panel5 = new Panel();
-            btnDelete = new Button();
-            panel4 = new Panel();
-            btnUpdate = new Button();
-            panel3 = new Panel();
-            btnInsert = new Button();
             groupBox1 = new GroupBox();
             dataGridViewCongTyThuoc = new DataGridView();
             label2 = new Label();
@@ -54,18 +52,10 @@
             panel2 = new Panel();
             label1 = new Label();
             textSearch = new TextBox();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
             panel1.SuspendLayout();
+            groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
-            groupBox2.SuspendLayout();
-            panel6.SuspendLayout();
-            panel5.SuspendLayout();
-            panel4.SuspendLayout();
-            panel3.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewCongTyThuoc).BeginInit();
             panel2.SuspendLayout();
@@ -73,13 +63,9 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(button4);
-            panel1.Controls.Add(button3);
-            panel1.Controls.Add(button2);
-            panel1.Controls.Add(button1);
+            panel1.Controls.Add(groupBox2);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(groupBox3);
-            panel1.Controls.Add(groupBox2);
             panel1.Controls.Add(groupBox1);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(btnLoad);
@@ -89,6 +75,96 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(767, 544);
             panel1.TabIndex = 1;
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(btnImportExcel);
+            groupBox2.Controls.Add(btnExportExcel);
+            groupBox2.Controls.Add(btnClear);
+            groupBox2.Controls.Add(btnDelete);
+            groupBox2.Controls.Add(btnUpdate);
+            groupBox2.Controls.Add(btnCreate);
+            groupBox2.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            groupBox2.Location = new Point(503, 186);
+            groupBox2.Margin = new Padding(3, 2, 3, 2);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Padding = new Padding(3, 2, 3, 2);
+            groupBox2.Size = new Size(243, 164);
+            groupBox2.TabIndex = 7;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Chức Năng";
+            // 
+            // btnImportExcel
+            // 
+            btnImportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnImportExcel.Location = new Point(30, 126);
+            btnImportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnImportExcel.Name = "btnImportExcel";
+            btnImportExcel.Size = new Size(184, 28);
+            btnImportExcel.TabIndex = 12;
+            btnImportExcel.Text = "Import Excel";
+            btnImportExcel.UseVisualStyleBackColor = false;
+            btnImportExcel.Click += btnImportExcel_Click;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnExportExcel.Location = new Point(30, 94);
+            btnExportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(184, 28);
+            btnExportExcel.TabIndex = 8;
+            btnExportExcel.Text = "Export to Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.Click += btnExportExcel_Click;
+            // 
+            // btnClear
+            // 
+            btnClear.Cursor = Cursors.Hand;
+            btnClear.FlatStyle = FlatStyle.Popup;
+            btnClear.Image = (Image)resources.GetObject("btnClear.Image");
+            btnClear.Location = new Point(180, 37);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(52, 52);
+            btnClear.TabIndex = 10;
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click_1;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Cursor = Cursors.Hand;
+            btnDelete.FlatStyle = FlatStyle.Popup;
+            btnDelete.Image = (Image)resources.GetObject("btnDelete.Image");
+            btnDelete.Location = new Point(122, 37);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(52, 52);
+            btnDelete.TabIndex = 9;
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click_1;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.Cursor = Cursors.Hand;
+            btnUpdate.FlatStyle = FlatStyle.Popup;
+            btnUpdate.Image = (Image)resources.GetObject("btnUpdate.Image");
+            btnUpdate.Location = new Point(64, 37);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(52, 52);
+            btnUpdate.TabIndex = 8;
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click_1;
+            // 
+            // btnCreate
+            // 
+            btnCreate.Cursor = Cursors.Hand;
+            btnCreate.FlatStyle = FlatStyle.Popup;
+            btnCreate.Image = (Image)resources.GetObject("btnCreate.Image");
+            btnCreate.Location = new Point(6, 37);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(52, 52);
+            btnCreate.TabIndex = 7;
+            btnCreate.UseVisualStyleBackColor = true;
+            btnCreate.Click += btnCreate_Click;
             // 
             // pictureBox1
             // 
@@ -171,110 +247,6 @@
             label4.TabIndex = 2;
             label4.Text = "Tên Công Ty:";
             // 
-            // groupBox2
-            // 
-            groupBox2.Controls.Add(panel6);
-            groupBox2.Controls.Add(panel5);
-            groupBox2.Controls.Add(panel4);
-            groupBox2.Controls.Add(panel3);
-            groupBox2.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            groupBox2.Location = new Point(514, 181);
-            groupBox2.Margin = new Padding(3, 2, 3, 2);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Padding = new Padding(3, 2, 3, 2);
-            groupBox2.Size = new Size(233, 135);
-            groupBox2.TabIndex = 5;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Chức Năng";
-            // 
-            // panel6
-            // 
-            panel6.Controls.Add(btnClear);
-            panel6.Location = new Point(130, 77);
-            panel6.Margin = new Padding(3, 2, 3, 2);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(89, 32);
-            panel6.TabIndex = 5;
-            // 
-            // btnClear
-            // 
-            btnClear.BackColor = SystemColors.GradientInactiveCaption;
-            btnClear.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnClear.Location = new Point(3, 2);
-            btnClear.Margin = new Padding(3, 2, 3, 2);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(84, 27);
-            btnClear.TabIndex = 0;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
-            btnClear.Click += btnClear_Click;
-            // 
-            // panel5
-            // 
-            panel5.Controls.Add(btnDelete);
-            panel5.Location = new Point(25, 77);
-            panel5.Margin = new Padding(3, 2, 3, 2);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(89, 32);
-            panel5.TabIndex = 6;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = SystemColors.GradientInactiveCaption;
-            btnDelete.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(3, 2);
-            btnDelete.Margin = new Padding(3, 2, 3, 2);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(84, 27);
-            btnDelete.TabIndex = 0;
-            btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // panel4
-            // 
-            panel4.Controls.Add(btnUpdate);
-            panel4.Location = new Point(130, 32);
-            panel4.Margin = new Padding(3, 2, 3, 2);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(89, 32);
-            panel4.TabIndex = 5;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.BackColor = SystemColors.GradientInactiveCaption;
-            btnUpdate.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(3, 2);
-            btnUpdate.Margin = new Padding(3, 2, 3, 2);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(84, 27);
-            btnUpdate.TabIndex = 0;
-            btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = false;
-            btnUpdate.Click += btnUpdate_Click;
-            // 
-            // panel3
-            // 
-            panel3.Controls.Add(btnInsert);
-            panel3.Location = new Point(25, 32);
-            panel3.Margin = new Padding(3, 2, 3, 2);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(89, 32);
-            panel3.TabIndex = 4;
-            // 
-            // btnInsert
-            // 
-            btnInsert.BackColor = SystemColors.GradientInactiveCaption;
-            btnInsert.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnInsert.Location = new Point(3, 2);
-            btnInsert.Margin = new Padding(3, 2, 3, 2);
-            btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(84, 27);
-            btnInsert.TabIndex = 0;
-            btnInsert.Text = "Insert";
-            btnInsert.UseVisualStyleBackColor = false;
-            btnInsert.Click += btnInsert_Click;
-            // 
             // groupBox1
             // 
             groupBox1.BackColor = SystemColors.GradientInactiveCaption;
@@ -353,46 +325,6 @@
             textSearch.TabIndex = 1;
             textSearch.TextChanged += textSearch_TextChanged;
             // 
-            // button1
-            // 
-            button1.Cursor = Cursors.Hand;
-            button1.FlatStyle = FlatStyle.Popup;
-            button1.Location = new Point(514, 328);
-            button1.Name = "button1";
-            button1.Size = new Size(52, 52);
-            button1.TabIndex = 7;
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Cursor = Cursors.Hand;
-            button2.FlatStyle = FlatStyle.Popup;
-            button2.Location = new Point(572, 328);
-            button2.Name = "button2";
-            button2.Size = new Size(52, 52);
-            button2.TabIndex = 8;
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Cursor = Cursors.Hand;
-            button3.FlatStyle = FlatStyle.Popup;
-            button3.Location = new Point(630, 328);
-            button3.Name = "button3";
-            button3.Size = new Size(52, 52);
-            button3.TabIndex = 9;
-            button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            button4.Cursor = Cursors.Hand;
-            button4.FlatStyle = FlatStyle.Popup;
-            button4.Location = new Point(688, 328);
-            button4.Name = "button4";
-            button4.Size = new Size(52, 52);
-            button4.TabIndex = 10;
-            button4.UseVisualStyleBackColor = true;
-            // 
             // FormCongTyThuoc
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -400,18 +332,14 @@
             ClientSize = new Size(784, 554);
             Controls.Add(panel1);
             Name = "FormCongTyThuoc";
-            Text = "FormCongTyThuoc";
+            Text = "Thông tin đối tác";
             Load += FormCongTyThuoc_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            groupBox2.ResumeLayout(false);
-            panel6.ResumeLayout(false);
-            panel5.ResumeLayout(false);
-            panel4.ResumeLayout(false);
-            panel3.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewCongTyThuoc).EndInit();
             panel2.ResumeLayout(false);
@@ -427,15 +355,6 @@
         private Label label8;
         private TextBox textTenCongTy;
         private Label label4;
-        private GroupBox groupBox2;
-        private Panel panel6;
-        private Button btnClear;
-        private Panel panel5;
-        private Button btnDelete;
-        private Panel panel4;
-        private Button btnUpdate;
-        private Panel panel3;
-        private Button btnInsert;
         private GroupBox groupBox1;
         private DataGridView dataGridViewCongTyThuoc;
         private Label label2;
@@ -446,9 +365,12 @@
         private TextBox textMaCongTy;
         private Label label3;
         private PictureBox pictureBox1;
-        private Button button4;
-        private Button button3;
-        private Button button2;
-        private Button button1;
+        private GroupBox groupBox2;
+        private Button btnClear;
+        private Button btnDelete;
+        private Button btnUpdate;
+        private Button btnCreate;
+        private Button btnExportExcel;
+        private Button btnImportExcel;
     }
 }

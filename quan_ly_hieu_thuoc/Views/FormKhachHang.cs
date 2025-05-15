@@ -1,4 +1,6 @@
-﻿using quan_ly_hieu_thuoc.Model;
+﻿using OfficeOpenXml.Style;
+using OfficeOpenXml;
+using quan_ly_hieu_thuoc.Model;
 using quanLyHieuThuoc.Model;
 using System;
 using System.Collections.Generic;
@@ -55,7 +57,54 @@ namespace quan_ly_hieu_thuoc.View
 
         }
 
-        private void btnInsert_Click(object sender, EventArgs e)
+        private void btnLoadData_Click(object sender, EventArgs e)
+        {
+            view();
+        }
+
+
+        private void dataGridViewKH_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridView dataGridView = (DataGridView)sender;
+            var currentRow = dataGridView.CurrentRow.Index;
+
+            txtMaKH.Text = dataGridView.Rows[currentRow].Cells[0].Value.ToString();
+            txtTenKhachHang.Text = dataGridView.Rows[currentRow].Cells[1].Value.ToString();
+            string gioiTinh = dataGridView.Rows[currentRow].Cells[2].Value.ToString();
+            if (gioiTinh == "Nam")
+            {
+                chkNam.Checked = true;
+                chkNu.Checked = false;
+            }
+            else
+            {
+                chkNam.Checked = false;
+                chkNu.Checked = true;
+            }
+            DateTime ngaySinh;
+            if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells[3].Value.ToString(), out ngaySinh))
+            {
+                dtpKH.Value = ngaySinh;
+            }
+            txtDiaChi.Text = dataGridView.Rows[currentRow].Cells[5].Value.ToString();
+            txtSdt.Text = dataGridView.Rows[currentRow].Cells[6].Value.ToString();
+            txtEmail.Text = dataGridView.Rows[currentRow].Cells[7].Value.ToString();
+
+        }
+
+
+        private void txtLoadData_TextChanged(object sender, EventArgs e)
+        {
+            string keyword = txtLoadData.Text;
+
+            // Gọi hàm SearchByName để tìm kiếm theo từ khóa
+            List<KhachHang> searchResults = KhachHangDAO.SearchByName(keyword);
+
+            // Hiển thị kết quả tìm kiếm, ví dụ: đưa vào DataGridView
+            dataGridViewKH.DataSource = searchResults;
+        }
+
+        private void btnCreate_Click(object sender, EventArgs e)
         {
             KhachHang khachHang = new KhachHang()
             {
@@ -80,12 +129,7 @@ namespace quan_ly_hieu_thuoc.View
             }
         }
 
-        private void btnLoadData_Click(object sender, EventArgs e)
-        {
-            view();
-        }
-
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void btnUpdate_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtMaKH.Text))
             {
@@ -130,7 +174,7 @@ namespace quan_ly_hieu_thuoc.View
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtMaKH.Text))
             {
@@ -148,17 +192,28 @@ namespace quan_ly_hieu_thuoc.View
 
                 if (result == DialogResult.Yes)
                 {
-                    // Gọi hàm Delete để xóa bác sĩ từ CSDL
-                    int rowsAffected = KhachHangDAO.Delete(id);
+                    try
+                    {
+                        // Gọi hàm Delete để xóa bác sĩ từ CSDL
+                        int rowsAffected = KhachHangDAO.Delete(id);
 
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show("Xóa thông tin thành công.");
-                        // Thực hiện các thao tác khác sau khi xóa thành công                   
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Xóa thông tin khách hàng thành công.");
+                            view(); // Cập nhật lại danh sách
+                        }
+                        else
+                        {
+                            MessageBox.Show("Xóa thông tin thất bại.");
+                        }
                     }
-                    else
+                    catch (InvalidOperationException ex)
                     {
-                        MessageBox.Show("Xóa thông tin thất bại.");
+                        MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -168,39 +223,9 @@ namespace quan_ly_hieu_thuoc.View
             }
         }
 
-        private void dataGridViewKH_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            DataGridView dataGridView = (DataGridView)sender;
-            var currentRow = dataGridView.CurrentRow.Index;
-
-            txtMaKH.Text = dataGridView.Rows[currentRow].Cells[0].Value.ToString();
-            txtTenKhachHang.Text = dataGridView.Rows[currentRow].Cells[1].Value.ToString();
-            string gioiTinh = dataGridView.Rows[currentRow].Cells[2].Value.ToString();
-            if (gioiTinh == "Nam")
-            {
-                chkNam.Checked = true;
-                chkNu.Checked = false;
-            }
-            else
-            {
-                chkNam.Checked = false;
-                chkNu.Checked = true;
-            }
-            DateTime ngaySinh;
-            if (DateTime.TryParse(dataGridView.Rows[currentRow].Cells[3].Value.ToString(), out ngaySinh))
-            {
-                dtpKH.Value = ngaySinh;
-            }
-            txtDiaChi.Text = dataGridView.Rows[currentRow].Cells[5].Value.ToString();
-            txtSdt.Text = dataGridView.Rows[currentRow].Cells[6].Value.ToString();
-            txtEmail.Text = dataGridView.Rows[currentRow].Cells[7].Value.ToString();
-
-        }
-
-        private void btnClear_Click(object sender, EventArgs e)
+        private void btnClear_Click_1(object sender, EventArgs e)
         {
             // Xóa nội dung trong các TextBox
-            txtMaKH.Clear();
             txtTenKhachHang.Clear();
             txtDiaChi.Clear();
             txtSdt.Clear();
@@ -214,17 +239,204 @@ namespace quan_ly_hieu_thuoc.View
             dtpKH.Value = DateTime.Now;
         }
 
-        private void txtLoadData_TextChanged(object sender, EventArgs e)
+        private void ExportToExcel(DataGridView dataGridView)
         {
-            string keyword = txtLoadData.Text;
+            // Tạo một hộp thoại chọn đường dẫn lưu tệp
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Excel Files|*.xlsx";
+            saveFileDialog.Title = "Chọn đường dẫn lưu tệp Excel";
 
-            // Gọi hàm SearchByName để tìm kiếm theo từ khóa
-            List<KhachHang> searchResults = KhachHangDAO.SearchByName(keyword);
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string filePath = saveFileDialog.FileName;
 
-            // Hiển thị kết quả tìm kiếm, ví dụ: đưa vào DataGridView
-            dataGridViewKH.DataSource = searchResults;
+                // Tạo một tài liệu Excel mới
+                using (ExcelPackage package = new ExcelPackage())
+                {
+                    // Tạo một worksheet mới
+                    ExcelWorksheet worksheet = package.Workbook.Worksheets.Add("Sheet1");
+
+                    // Thiết lập phông chữ và kích cỡ chữ cho toàn bộ worksheet
+                    var style = worksheet.Cells.Style;
+                    style.Font.Name = "Times New Roman";
+                    style.Font.Size = 13;
+
+                    // Gán giá trị "Danh Sách Bác Sĩ" cho ô merge
+                    worksheet.Cells["A1"].Value = "DANH SÁCH BÁC SĨ";
+                    worksheet.Cells["A1:H1"].Merge = true;
+                    worksheet.Cells["A1:H1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1:H1"].Style.Font.Size = 16;
+                    worksheet.Cells["A1:H1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1:H1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1:H1"].Style.WrapText = true;
+
+                    worksheet.Cells["A2:H2"].Style.Font.Bold = true;
+
+                    // Lấy tiêu đề cột từ DataGridView và ghi vào worksheet
+                    for (int i = 0; i < dataGridView.Columns.Count; i++)
+                    {
+                        if (dataGridView.Columns[i].Name != "ngaySinhDate") // Ẩn cột "ngaySinhDate"
+                        {
+                            worksheet.Cells[2, i + 1].Value = dataGridView.Columns[i].HeaderText;
+                        }
+                    }
+
+                    // Lấy dữ liệu từ DataGridView và ghi vào worksheet
+                    for (int i = 0; i < dataGridView.Rows.Count; i++)
+                    {
+                        for (int j = 0; j < dataGridView.Columns.Count; j++)
+                        {
+                            if (dataGridView.Columns[j].Name != "ngaySinhDate") // Ẩn cột "ngaySinhDate"
+                            {
+                                worksheet.Cells[i + 3, j + 1].Value = dataGridView.Rows[i].Cells[j].Value;
+                            }
+                        }
+                    }
+
+                    // Ẩn cột "ngaySinhDate"
+                    int ngaySinhDateColumnIndex = dataGridView.Columns["ngaySinhDate"].Index;
+                    ExcelColumn ngaySinhDateColumn = worksheet.Column(ngaySinhDateColumnIndex + 1);
+                    ngaySinhDateColumn.Hidden = true;
+
+                    // Tự động điều chỉnh kích thước các cột                                                                          
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Lưu tài liệu Excel xuống file
+                    package.SaveAs(new FileInfo(filePath));
+                }
+            }
+        }
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportToExcel(dataGridViewKH);
         }
 
-        
+        private void btnImportExcel_Click(object sender, EventArgs e)
+        {
+            // Tạo hộp thoại chọn file Excel
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Excel Files|*.xlsx;*.xls",
+                Title = "Chọn file Excel khách hàng"
+            };
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Đếm số lượng nhập thành công và thất bại
+                    int thanhCong = 0;
+                    int thatBai = 0;
+                    List<string> danhSachLoi = new List<string>();
+
+                    using (var package = new ExcelPackage(new FileInfo(openFileDialog.FileName)))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0]; // Lấy worksheet đầu tiên
+                        int soHang = worksheet.Dimension.Rows;
+
+                        // Bắt đầu từ dòng 2 (giả định dòng 1 là tiêu đề)
+                        for (int hang = 2; hang <= soHang; hang++)
+                        {
+                            try
+                            {
+                                // Đọc dữ liệu từ Excel
+                                string tenKhachHang = worksheet.Cells[hang, 1].Value?.ToString();
+                                string gioiTinh = worksheet.Cells[hang, 2].Value?.ToString();
+                                string ngaySinhStr = worksheet.Cells[hang, 3].Value?.ToString();
+                                string diaChi = worksheet.Cells[hang, 4].Value?.ToString();
+                                string soDienThoai = worksheet.Cells[hang, 5].Value?.ToString();
+                                string email = worksheet.Cells[hang, 6].Value?.ToString();
+
+                                // Kiểm tra các trường bắt buộc
+                                if (string.IsNullOrEmpty(tenKhachHang))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Tên khách hàng không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (string.IsNullOrEmpty(gioiTinh) || (gioiTinh != "Nam" && gioiTinh != "Nữ"))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Giới tính không hợp lệ (chỉ chấp nhận 'Nam' hoặc 'Nữ')");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (!DateTime.TryParse(ngaySinhStr, out DateTime ngaySinh))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Ngày sinh không hợp lệ");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                if (string.IsNullOrEmpty(soDienThoai))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Số điện thoại không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Tạo đối tượng KhachHang
+                                KhachHang khachHang = new KhachHang
+                                {
+                                    tenKhachHang = tenKhachHang,
+                                    gioiTinh = gioiTinh,
+                                    ngaySinh = ngaySinh.ToString("yyyy-MM-dd"),
+                                    diaChi = diaChi,
+                                    soDienThoai = soDienThoai,
+                                    email = email
+                                };
+
+                                // Lưu vào cơ sở dữ liệu
+                                int ketQua = KhachHangDAO.Create(khachHang);
+                                if (ketQua > 0)
+                                {
+                                    thanhCong++;
+                                }
+                                else
+                                {
+                                    thatBai++;
+                                    danhSachLoi.Add($"Dòng {hang}: Lỗi khi thêm vào cơ sở dữ liệu");
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                thatBai++;
+                                danhSachLoi.Add($"Dòng {hang}: {ex.Message}");
+                            }
+                        }
+                    }
+
+                    // Hiển thị thông báo kết quả
+                    string thongBao = $"Nhập dữ liệu khách hàng từ Excel hoàn tất.\n\n" +
+                                     $"Nhập thành công: {thanhCong} khách hàng\n" +
+                                     $"Nhập thất bại: {thatBai} khách hàng";
+
+                    if (thatBai > 0)
+                    {
+                        thongBao += "\n\nCác lỗi:";
+                        foreach (var loi in danhSachLoi.Take(5)) // Hiển thị 5 lỗi đầu tiên
+                        {
+                            thongBao += "\n- " + loi;
+                        }
+
+                        if (danhSachLoi.Count > 5)
+                            thongBao += $"\n...và {danhSachLoi.Count - 5} lỗi khác";
+                    }
+
+                    MessageBox.Show(thongBao, "Kết quả nhập dữ liệu", MessageBoxButtons.OK,
+                        thatBai > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+
+                    // Cập nhật lại giao diện
+                    view();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập dữ liệu: " + ex.Message, "Lỗi nhập dữ liệu",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
     }
 }

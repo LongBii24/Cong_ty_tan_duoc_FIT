@@ -52,12 +52,12 @@
             textMaBacSi = new TextBox();
             label3 = new Label();
             groupBox2 = new GroupBox();
+            btnImportExcel = new Button();
+            btnExportExcel = new Button();
             btnClear = new Button();
             btnDelete = new Button();
             btnUpdate = new Button();
             btnCreate = new Button();
-            btnXuatExcel = new Panel();
-            btnExportExcel = new Button();
             groupBox1 = new GroupBox();
             dataGridViewBacSi = new DataGridView();
             label2 = new Label();
@@ -69,7 +69,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox3.SuspendLayout();
             groupBox2.SuspendLayout();
-            btnXuatExcel.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBacSi).BeginInit();
             panel2.SuspendLayout();
@@ -87,7 +86,7 @@
             panel1.Location = new Point(10, 9);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1142, 597);
+            panel1.Size = new Size(1142, 578);
             panel1.TabIndex = 0;
             // 
             // pictureBox1
@@ -128,7 +127,7 @@
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(3, 2, 3, 2);
-            groupBox3.Size = new Size(1116, 177);
+            groupBox3.Size = new Size(1116, 203);
             groupBox3.TabIndex = 6;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông Tin Chi Tiết";
@@ -171,7 +170,7 @@
             textEmail.Location = new Point(771, 96);
             textEmail.Margin = new Padding(3, 2, 3, 2);
             textEmail.Name = "textEmail";
-            textEmail.Size = new Size(332, 27);
+            textEmail.Size = new Size(330, 27);
             textEmail.TabIndex = 14;
             // 
             // textSoDienThoai
@@ -307,20 +306,45 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(btnImportExcel);
+            groupBox2.Controls.Add(btnExportExcel);
             groupBox2.Controls.Add(btnClear);
             groupBox2.Controls.Add(btnDelete);
             groupBox2.Controls.Add(btnUpdate);
             groupBox2.Controls.Add(btnCreate);
-            groupBox2.Controls.Add(btnXuatExcel);
             groupBox2.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox2.Location = new Point(888, 100);
             groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(3, 2, 3, 2);
-            groupBox2.Size = new Size(243, 205);
+            groupBox2.Size = new Size(243, 178);
             groupBox2.TabIndex = 5;
             groupBox2.TabStop = false;
             groupBox2.Text = "Chức Năng";
+            // 
+            // btnImportExcel
+            // 
+            btnImportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnImportExcel.Location = new Point(28, 133);
+            btnImportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnImportExcel.Name = "btnImportExcel";
+            btnImportExcel.Size = new Size(184, 28);
+            btnImportExcel.TabIndex = 11;
+            btnImportExcel.Text = "Import Excel";
+            btnImportExcel.UseVisualStyleBackColor = false;
+            btnImportExcel.Click += btnImportExcel_Click;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackColor = SystemColors.GradientInactiveCaption;
+            btnExportExcel.Location = new Point(28, 100);
+            btnExportExcel.Margin = new Padding(3, 2, 3, 2);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(184, 28);
+            btnExportExcel.TabIndex = 0;
+            btnExportExcel.Text = "Export to Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            btnExportExcel.Click += button1_Click;
             // 
             // btnClear
             // 
@@ -369,27 +393,6 @@
             btnCreate.TabIndex = 7;
             btnCreate.UseVisualStyleBackColor = true;
             btnCreate.Click += btnCreate_Click;
-            // 
-            // btnXuatExcel
-            // 
-            btnXuatExcel.Controls.Add(btnExportExcel);
-            btnXuatExcel.Location = new Point(28, 122);
-            btnXuatExcel.Margin = new Padding(3, 2, 3, 2);
-            btnXuatExcel.Name = "btnXuatExcel";
-            btnXuatExcel.Size = new Size(189, 32);
-            btnXuatExcel.TabIndex = 6;
-            // 
-            // btnExportExcel
-            // 
-            btnExportExcel.BackColor = SystemColors.GradientInactiveCaption;
-            btnExportExcel.Location = new Point(3, 2);
-            btnExportExcel.Margin = new Padding(3, 2, 3, 2);
-            btnExportExcel.Name = "btnExportExcel";
-            btnExportExcel.Size = new Size(184, 28);
-            btnExportExcel.TabIndex = 0;
-            btnExportExcel.Text = "Export to Excel";
-            btnExportExcel.UseVisualStyleBackColor = false;
-            btnExportExcel.Click += button1_Click;
             // 
             // groupBox1
             // 
@@ -475,11 +478,11 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(1163, 617);
+            ClientSize = new Size(1163, 584);
             Controls.Add(panel1);
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormDuocSi";
-            Text = "FormDuocSi";
+            Text = "Thông tin dược sĩ";
             Load += FormDuocSi_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -487,7 +490,6 @@
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             groupBox2.ResumeLayout(false);
-            btnXuatExcel.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewBacSi).EndInit();
             panel2.ResumeLayout(false);
@@ -522,7 +524,6 @@
         private Label label9;
         private Label label8;
         private Label label1;
-        private Panel btnXuatExcel;
         private PictureBox pictureBox1;
         private Button btnExportExcel;
         private TextBox textMatKhau;
@@ -533,5 +534,6 @@
         private Button btnClear;
         private Button btnDelete;
         private Button btnUpdate;
+        private Button btnImportExcel;
     }
 }

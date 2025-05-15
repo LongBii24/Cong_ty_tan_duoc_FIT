@@ -141,6 +141,21 @@ namespace quan_ly_hieu_thuoc.Model
 
         public static int Delete(int id)
         {
+            
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                using (MySqlCommand command = new MySqlCommand("SELECT COUNT(*) FROM hoadon WHERE maKhachHang = @maKhachHang", connection))
+                {
+                    command.Parameters.AddWithValue("@maKhachHang", id);
+                    int count = Convert.ToInt32(command.ExecuteScalar());
+                    if (count > 0)
+                    {
+                        // Trả về một giá trị đặc biệt hoặc ném ra ngoại lệ
+                        throw new InvalidOperationException("Không thể xóa khách hàng này vì đang được sử dụng trong hóa đơn.");
+                    }
+                }
+            }
             int rowAffected = 0;
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {

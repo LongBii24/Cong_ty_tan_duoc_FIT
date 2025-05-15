@@ -7,44 +7,30 @@ using System.Threading.Tasks;
 using static quan_ly_hieu_thuoc.Helps.ConvertDateTime;
 namespace quan_ly_hieu_thuoc.Model
 {
-    public class KhoHang : Thuoc
+    public class KhoHang
     {
         public int maLoThuoc { get; set; }
+        public int maThuoc { get; set; }
+        public Thuoc Thuoc { get; set; }
         public int soLuong { get; set; } // Số lượng trong kho
+        public int soLuongTong { get; set; }
         public string nguoiThucHien { get; set; }
         public int maNhanVien { get; set; }
         public NhanVien NhanVien { get; set; }
-
         public int maBacSi { get; set; }
         public BacSi BacSi { get; set; }
 
-        public string tenNhanVien2 { get; set; }
-        public string tenBacSi2 { get; set; }
-        public DateTime ngayNhapKhoString { get; set; }
-        public string ngayNhapKho
+        public DateTime ngayNhapKho { get; set; } = DateTime.MinValue; // Giá trị mặc định
+        public DateTime ngayXuatKho { get; set; } = DateTime.MinValue; // Giá trị mặc định
+        public DateTime ngaySanXuat { get; set; }
+        public DateTime hanSuDung { get; set; }
+
+        public string ConvertDateTimeToString(DateTime dateTime)
         {
-            get { return DataConverter.ConvertDateTimeToString(ngaySanXuatDate); }
-            set { ngayNhapKhoString = DateTime.Parse(value); }
+            return dateTime.ToString("yyyy-MM-dd"); // Định dạng chuỗi
         }
 
-        public DateTime ngayXuatKhoString { get; set; }
-        public string ngayXuatKho
-        {
-            get { return DataConverter.ConvertDateTimeToString(ngaySanXuatDate); }
-            set { ngayXuatKhoString = DateTime.Parse(value); }
-        }
-
-        public DateTime ngaySanXuatDate { get; set; }
-        public string ngaySanXuat
-        {
-            get { return DataConverter.ConvertDateTimeToString(ngaySanXuatDate); }
-            set { ngaySanXuatDate = DateTime.Parse(value); }
-        }
-        public DateTime hanSuDungDate { get; set; }
-        public string hanSuDung
-        {
-            get { return DataConverter.ConvertDateTimeToString(hanSuDungDate); }
-            set { hanSuDungDate = DateTime.Parse(value); }
-        }
+        // Nếu cần thiết, có thể tạo các thuộc tính chuỗi cho ngày để hiển thị
+       
     }
 }

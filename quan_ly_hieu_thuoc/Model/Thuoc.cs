@@ -30,5 +30,7 @@ namespace quan_ly_hieu_thuoc.Model
         }
         public int maCongTy {  get; set; }
         public CongTyThuoc CongTyThuoc { get; set; }
+
+        public byte[] hinhAnhData { get; set; }
     }
 }

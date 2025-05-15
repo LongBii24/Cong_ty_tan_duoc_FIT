@@ -10,17 +10,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace quanLyHieuThuoc.Views
 {
     public partial class FormMain : Form
     {
         private int userRole;
-        public FormMain(int role)
+        string tenTaiKhoan;
+        public FormMain(int role, string taiKhoan)
         {
 
             InitializeComponent();
             userRole = role;
+            tenTaiKhoan = taiKhoan;
             SetupMenuPermissions();
 
 
@@ -50,29 +53,70 @@ namespace quanLyHieuThuoc.Views
 
         }
 
+        string GetRole(int userRole)
+        {
+            switch (userRole)
+            {
+                case 1:
+                    return "quản lý";
+                case 2:
+                    return "dược sĩ";
+                case 3:
+                    return "nhân viên";
+                default:
+                    return "Không xác định";
+            }
+        }
+
         private void SetupMenuPermissions()
         {
             if (userRole == 1) // Nếu là quản lý
             {
-
+                
                 bácSĩToolStripMenuItem.Visible = true;
                 quảnLýHiệuThuốcToolStripMenuItem.Visible = true;
                 quảnLýKhoToolStripMenuItem.Visible = true;
-                
-               
+                lblWelcome.Text = $"Chào mừng bạn quay trở lại {GetRole(userRole)} {tenTaiKhoan}";
+                //lblWelcome.Location = new System.Drawing.Point(153, 578);
+                lblWelcome.Location = new System.Drawing.Point(
+                (this.ClientSize.Width - lblWelcome.Width) / 2, 585);
 
             }
             else if (userRole == 2) // Nếu là bác sĩ
             {
                 // Chỉ cho phép truy cập vào một số menu
+                this.Size = new System.Drawing.Size(698, 578); // Đặt kích thước form là 800x600
+                panel2.Visible = false;
+                panel1.Location = new Point(153, 128);
+                panel3.Location = new Point(153, 275);
                 bácSĩToolStripMenuItem.Visible = false; // Ẩn không cho bác sĩ
                 quảnLýHiệuThuốcToolStripMenuItem.Visible = true; // Ẩn không cho bác sĩ
                 quảnLýKhoToolStripMenuItem.Visible = true; // Cho phép bác sĩ truy cập
-                panel2.Visible = false;
-            
+                lblWelcome.Text = $"Chào mừng bạn quay trở lại {GetRole(userRole)} {tenTaiKhoan}";
+                //lblWelcome.Location = new System.Drawing.Point(153, 578);
+                lblWelcome.Location = new System.Drawing.Point(
+                (this.ClientSize.Width - lblWelcome.Width) / 2, 450);
+
 
             }
-            // Thêm điều kiện cho vai trò khác (nếu có)
+            else if(userRole == 3)
+            {
+                this.Size = new System.Drawing.Size(698, 578); // Đặt kích thước form là 800x600
+                panel2.Visible = false;
+                panel1.Location = new Point(153, 128);
+                panel3.Location = new Point(153, 275);
+                thôngTinThuốcToolStripMenuItem1.Visible = false;
+                btnThuoc.Visible = false;
+                btnKho.Location = new Point(95, 27);
+                btnHoaDon.Location = new Point(209, 27);
+                bácSĩToolStripMenuItem.Visible = false; // Ẩn không cho bác sĩ
+                quảnLýHiệuThuốcToolStripMenuItem.Visible = true; // Ẩn không cho nhan vien truy cap
+                quảnLýKhoToolStripMenuItem.Visible = true; // Cho phép bác sĩ truy cập
+                lblWelcome.Text = $"Chào mừng bạn quay trở lại {GetRole(userRole)} {tenTaiKhoan}";
+               // lblWelcome.Location = new System.Drawing.Point(153, 578);
+                lblWelcome.Location = new System.Drawing.Point(
+                (this.ClientSize.Width - lblWelcome.Width) / 2, 450);
+            }
         }
 
         private void bácSĩToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -366,7 +410,15 @@ namespace quanLyHieuThuoc.Views
 
         private void btnKho_Click(object sender, EventArgs e)
         {
+            FormKhoHang newForm = new FormKhoHang();
 
+            this.Hide();
+
+            newForm.StartPosition = FormStartPosition.CenterScreen;
+
+            newForm.ShowDialog();
+
+            this.Show();
         }
 
         private void btnThuoc_Click(object sender, EventArgs e)

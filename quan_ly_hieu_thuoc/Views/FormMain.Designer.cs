@@ -57,6 +57,7 @@
             btnThuoc = new Button();
             btnKho = new Button();
             textBox1 = new TextBox();
+            lblWelcome = new Label();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
@@ -232,8 +233,8 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.GradientInactiveCaption;
-            panel1.Controls.Add(btnDoiTac);
             panel1.Controls.Add(btnKhachHang);
+            panel1.Controls.Add(btnDoiTac);
             panel1.Location = new Point(153, 275);
             panel1.Name = "panel1";
             panel1.Size = new Size(373, 131);
@@ -266,9 +267,9 @@
             // panel3
             // 
             panel3.BackColor = SystemColors.GradientInactiveCaption;
-            panel3.Controls.Add(btnKho);
             panel3.Controls.Add(btnHoaDon);
             panel3.Controls.Add(btnThuoc);
+            panel3.Controls.Add(btnKho);
             panel3.Location = new Point(153, 424);
             panel3.Name = "panel3";
             panel3.Size = new Size(373, 131);
@@ -279,7 +280,7 @@
             btnHoaDon.Cursor = Cursors.Hand;
             btnHoaDon.FlatStyle = FlatStyle.Popup;
             btnHoaDon.Image = (Image)resources.GetObject("btnHoaDon.Image");
-            btnHoaDon.Location = new Point(263, 26);
+            btnHoaDon.Location = new Point(262, 30);
             btnHoaDon.Name = "btnHoaDon";
             btnHoaDon.Size = new Size(75, 75);
             btnHoaDon.TabIndex = 3;
@@ -291,7 +292,7 @@
             btnThuoc.Cursor = Cursors.Hand;
             btnThuoc.FlatStyle = FlatStyle.Popup;
             btnThuoc.Image = (Image)resources.GetObject("btnThuoc.Image");
-            btnThuoc.Location = new Point(149, 26);
+            btnThuoc.Location = new Point(148, 30);
             btnThuoc.Name = "btnThuoc";
             btnThuoc.Size = new Size(75, 75);
             btnThuoc.TabIndex = 2;
@@ -303,7 +304,7 @@
             btnKho.Cursor = Cursors.Hand;
             btnKho.FlatStyle = FlatStyle.Popup;
             btnKho.Image = (Image)resources.GetObject("btnKho.Image");
-            btnKho.Location = new Point(35, 26);
+            btnKho.Location = new Point(33, 30);
             btnKho.Name = "btnKho";
             btnKho.Size = new Size(75, 75);
             btnKho.TabIndex = 1;
@@ -317,18 +318,29 @@
             textBox1.Size = new Size(112, 23);
             textBox1.TabIndex = 14;
             // 
+            // lblWelcome
+            // 
+            lblWelcome.AutoSize = true;
+            lblWelcome.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblWelcome.ForeColor = SystemColors.Highlight;
+            lblWelcome.Location = new Point(153, 578);
+            lblWelcome.Name = "lblWelcome";
+            lblWelcome.Size = new Size(0, 25);
+            lblWelcome.TabIndex = 15;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(682, 636);
+            ClientSize = new Size(682, 659);
+            Controls.Add(lblWelcome);
             Controls.Add(textBox1);
+            Controls.Add(panel3);
+            Controls.Add(panel1);
+            Controls.Add(panel2);
             Controls.Add(label2);
             Controls.Add(pictureBox1);
             Controls.Add(menuStrip1);
-            Controls.Add(panel1);
-            Controls.Add(panel3);
-            Controls.Add(panel2);
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormMain";
@@ -374,5 +386,6 @@
         private Button btnThuoc;
         private Button btnKho;
         private Button btnDuocSi;
+        private Label lblWelcome;
     }
 }

@@ -94,9 +94,6 @@ namespace quan_ly_hieu_thuoc.View
 
             textTaiKhoan.Text = dataGridView.Rows[currentRow].Cells[8].Value?.ToString() ?? string.Empty;
             textMatKhau.Text = dataGridView.Rows[currentRow].Cells[9].Value?.ToString() ?? string.Empty;
-
-            //textTaiKhoan.Text = dataGridView.Rows[currentRow].Cells[8].Value.ToString();
-            //textMatKhau.Text = dataGridView.Rows[currentRow].Cells[9].Value.ToString();
         }
 
 
@@ -360,27 +357,37 @@ namespace quan_ly_hieu_thuoc.View
                 return; // Thoát khỏi phương thức nếu không có ID
             }
 
-            // Lấy ID từ TextBox hoặc từ nguồn khác
+            // Lấy ID từ TextBox
             int id;
             if (int.TryParse(textMaBacSi.Text, out id))
             {
-
                 // Xác nhận xóa bác sĩ
                 DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa dược sĩ này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
                 {
-                    // Gọi hàm Delete để xóa bác sĩ từ CSDL
-                    int rowsAffected = BacSiDAO.Delete(id);
+                    try
+                    {
+                        // Gọi hàm Delete để xóa bác sĩ từ CSDL
+                        int rowsAffected = BacSiDAO.Delete(id);
 
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show("Xóa thông tin công.");
-                        // Thực hiện các thao tác khác sau khi xóa thành công                   
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Xóa thông tin dược sĩ thành công.");
+                            view(); // Cập nhật lại danh sách
+                        }
+                        else
+                        {
+                            MessageBox.Show("Xóa thông tin thất bại.");
+                        }
                     }
-                    else
+                    catch (InvalidOperationException ex)
                     {
-                        MessageBox.Show("Xóa thông tin thất bại.");
+                        MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -393,7 +400,6 @@ namespace quan_ly_hieu_thuoc.View
         private void btnClear_Click(object sender, EventArgs e)
         {
             // Xóa nội dung trong các TextBox
-            textMaBacSi.Clear();
             textTenBacSi.Clear();
             textDiaChi.Clear();
             textSoDienThoai.Clear();
@@ -407,6 +413,115 @@ namespace quan_ly_hieu_thuoc.View
 
             // Set Datetime về ngày hiện tại
             dateTimePickerNgaySinh.Value = DateTime.Now;
+        }
+
+        private void btnImportExcel_Click(object sender, EventArgs e)
+        {
+            // Tạo hộp thoại chọn file Excel
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Excel Files|*.xlsx;*.xls",
+                Title = "Chọn file Excel"
+            };
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Đếm số lượng thành công và thất bại
+                    int thanhCong = 0;
+                    int thatBai = 0;
+                    List<string> danhSachLoi = new List<string>();
+
+                    using (var package = new ExcelPackage(new FileInfo(openFileDialog.FileName)))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0]; // Lấy worksheet đầu tiên
+                        int soHang = worksheet.Dimension.Rows;
+
+                        // Bắt đầu từ dòng 2 (giả định dòng 1 là tiêu đề)
+                        for (int hang = 2; hang <= soHang; hang++)
+                        {
+                            try
+                            {
+                                // Đọc dữ liệu từ Excel
+                                string tenBacSi = worksheet.Cells[hang, 1].Value?.ToString();
+                                string gioiTinh = worksheet.Cells[hang, 2].Value?.ToString();
+                                DateTime ngaySinhDate;
+                                DateTime.TryParse(worksheet.Cells[hang, 3].Value?.ToString(), out ngaySinhDate);
+                                string diaChi = worksheet.Cells[hang, 4].Value?.ToString();
+                                string soDienThoai = worksheet.Cells[hang, 5].Value?.ToString();
+                                string email = worksheet.Cells[hang, 6].Value?.ToString();
+                                string taiKhoan = worksheet.Cells[hang, 7].Value?.ToString();
+                                string matKhau = worksheet.Cells[hang, 8].Value?.ToString();
+
+                                // Kiểm tra trường bắt buộc
+                                if (string.IsNullOrEmpty(tenBacSi))
+                                {
+                                    danhSachLoi.Add($"Dòng {hang}: Tên bác sĩ không được để trống");
+                                    thatBai++;
+                                    continue;
+                                }
+
+                                // Tạo đối tượng BacSi
+                                BacSi bacSi = new BacSi
+                                {
+                                    tenBacSi = tenBacSi,
+                                    gioiTinh = gioiTinh ?? "Nam", // Mặc định là "Nam" nếu giá trị null
+                                    ngaySinh = ngaySinhDate.ToString("yyyy-MM-dd"),
+                                    diaChi = diaChi,
+                                    soDienThoai = soDienThoai,
+                                    email = email,
+                                    taiKhoan = taiKhoan,
+                                    matKhau = matKhau
+                                };
+
+                                // Lưu vào cơ sở dữ liệu
+                                int ketQua = BacSiDAO.Create(bacSi);
+                                if (ketQua > 0)
+                                    thanhCong++;
+                                else
+                                {
+                                    thatBai++;
+                                    danhSachLoi.Add($"Dòng {hang}: Lỗi khi thêm vào cơ sở dữ liệu");
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                thatBai++;
+                                danhSachLoi.Add($"Dòng {hang}: {ex.Message}");
+                            }
+                        }
+                    }
+
+                    // Hiển thị thông báo kết quả
+                    string thongBao = $"Nhập dữ liệu từ Excel hoàn tất.\n\n" +
+                                     $"Nhập thành công: {thanhCong} bác sĩ\n" +
+                                     $"Nhập thất bại: {thatBai} bác sĩ";
+
+                    if (thatBai > 0)
+                    {
+                        thongBao += "\n\nCác lỗi:";
+                        foreach (var loi in danhSachLoi.Take(5)) // Hiển thị 5 lỗi đầu tiên
+                        {
+                            thongBao += "\n- " + loi;
+                        }
+
+                        if (danhSachLoi.Count > 5)
+                            thongBao += $"\n...và {danhSachLoi.Count - 5} lỗi khác";
+                    }
+
+                    MessageBox.Show(thongBao, "Kết quả nhập dữ liệu", MessageBoxButtons.OK,
+                        thatBai > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+
+                    // Cập nhật lại giao diện
+                    view();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập dữ liệu: " + ex.Message, "Lỗi nhập dữ liệu",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }

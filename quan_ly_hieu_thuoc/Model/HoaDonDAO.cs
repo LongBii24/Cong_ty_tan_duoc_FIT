@@ -113,6 +113,14 @@ namespace quan_ly_hieu_thuoc.Model
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 connection.Open();
+
+                using (MySqlCommand command = new MySqlCommand("DELETE FROM chitiethoadon WHERE maHoaDon = @maHoaDon", connection))
+                {
+                    command.Parameters.AddWithValue("@maHoaDon", id);
+                    command.ExecuteNonQuery();
+                }
+
+                
                 using (MySqlCommand command = new MySqlCommand("DELETE FROM HoaDon WHERE maHoaDon = @maHoaDon", connection))
                 {
                     command.Parameters.AddWithValue("@maHoaDon", id);

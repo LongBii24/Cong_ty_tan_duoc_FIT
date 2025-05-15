@@ -49,57 +49,6 @@ namespace quan_ly_hieu_thuoc.Views
 
         }
 
-        private void btnInsert_Click(object sender, EventArgs e)
-        {
-            // Kiểm tra xem có khách hàng nào được chọn không
-            if (comboBoxKhachHang.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng chọn khách hàng.");
-                return;
-            }
-            // Kiểm tra xem có nhân viên nào được chọn không
-            if (comboBoxNhanVien.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng chọn nhân viên.");
-                return;
-            }
-           
-            // Kiểm tra xem có dược sĩ nào được chọn không
-            if (comboBoxBacSi.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng chọn dược sĩ.");
-                return;
-            }
-
-            int maNhanVien = (int)comboBoxNhanVien.SelectedValue;
-            int maKhachHang = (int)comboBoxKhachHang.SelectedValue;
-            int maBacSi = (int)comboBoxBacSi.SelectedValue;
-            var ghiChu = textGhiChu.Text;
-            HoaDon hoaDon = new HoaDon()
-            {
-                maNhanVien = maNhanVien,
-                maKhachHang = maKhachHang,
-                maBacSi = maBacSi,
-                ghiChu = ghiChu,
-
-                ngayXuatString = dateTimePickerNgayXuat.Value,
-                // Các trường dữ liệu khác
-            };
-
-            int rowsAffected = HoaDonDAO.Create(hoaDon);
-
-            if (rowsAffected > 0)
-            {
-                // Hiển thị thông báo hoặc xử lý khi thêm mới thành công
-                MessageBox.Show("Thêm mới thành công");
-            }
-            else
-            {
-                // Hiển thị thông báo hoặc xử lý khi thêm mới không thành công
-                MessageBox.Show("Thêm mới không thành công");
-            }
-        }
-
         private void btnLoad_Click(object sender, EventArgs e)
         {
             List<HoaDon> hoaDonList = HoaDonDAO.List();
@@ -173,7 +122,58 @@ namespace quan_ly_hieu_thuoc.Views
 
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void btnCreate_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra xem có khách hàng nào được chọn không
+            if (comboBoxKhachHang.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn khách hàng.");
+                return;
+            }
+            // Kiểm tra xem có nhân viên nào được chọn không
+            if (comboBoxNhanVien.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên.");
+                return;
+            }
+
+            // Kiểm tra xem có dược sĩ nào được chọn không
+            if (comboBoxBacSi.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn dược sĩ.");
+                return;
+            }
+
+            int maNhanVien = (int)comboBoxNhanVien.SelectedValue;
+            int maKhachHang = (int)comboBoxKhachHang.SelectedValue;
+            int maBacSi = (int)comboBoxBacSi.SelectedValue;
+            var ghiChu = textGhiChu.Text;
+            HoaDon hoaDon = new HoaDon()
+            {
+                maNhanVien = maNhanVien,
+                maKhachHang = maKhachHang,
+                maBacSi = maBacSi,
+                ghiChu = ghiChu,
+
+                ngayXuatString = dateTimePickerNgayXuat.Value,
+                // Các trường dữ liệu khác
+            };
+
+            int rowsAffected = HoaDonDAO.Create(hoaDon);
+
+            if (rowsAffected > 0)
+            {
+                // Hiển thị thông báo hoặc xử lý khi thêm mới thành công
+                MessageBox.Show("Thêm mới thành công");
+            }
+            else
+            {
+                // Hiển thị thông báo hoặc xử lý khi thêm mới không thành công
+                MessageBox.Show("Thêm mới không thành công");
+            }
+        }
+
+        private void btnUpdate_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(textMaHoaDon.Text))
             {
@@ -223,7 +223,7 @@ namespace quan_ly_hieu_thuoc.Views
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(textMaHoaDon.Text))
             {
@@ -245,7 +245,7 @@ namespace quan_ly_hieu_thuoc.Views
 
                     if (rowsAffected > 0)
                     {
-                        MessageBox.Show("Xóa thông tin công.");
+                        MessageBox.Show("Xóa thông tin thành công.");
                         // Thực hiện các thao tác khác sau khi xóa thành công                   
                     }
                     else
@@ -260,9 +260,8 @@ namespace quan_ly_hieu_thuoc.Views
             }
         }
 
-        private void btnClear_Click(object sender, EventArgs e)
+        private void btnClear_Click_1(object sender, EventArgs e)
         {
-            textMaHoaDon.Clear();
             comboBoxBacSi.SelectedIndex = -1;
             comboBoxKhachHang.SelectedIndex = -1;
             comboBoxNhanVien.SelectedIndex = -1;
@@ -270,7 +269,7 @@ namespace quan_ly_hieu_thuoc.Views
             textGhiChu.Clear();
         }
 
-        private void btnChiTiet_Click(object sender, EventArgs e)
+        private void btnChiTiet_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(textMaHoaDon.Text))
             {
@@ -294,6 +293,5 @@ namespace quan_ly_hieu_thuoc.Views
                 MessageBox.Show("ID không hợp lệ.");
             }
         }
-
     }
 }

@@ -21,12 +21,12 @@ namespace quanLyHieuThuoc.Model
                     {
                         BacSi bacSi = new BacSi();
                         bacSi.maBacSi = reader.GetInt32(0);
-                        bacSi.tenBacSi = reader.GetString(1);
-                        bacSi.gioiTinh = reader.GetString(2);
-                        bacSi.ngaySinh = reader.GetDateTime(3).ToString("yyyy-MM-dd");
-                        bacSi.diaChi = reader.GetString(4);
-                        bacSi.soDienThoai = reader.GetString(5);
-                        bacSi.email = reader.GetString(6);
+                        bacSi.tenBacSi = reader.IsDBNull(1) ? null : reader.GetString(1);
+                        bacSi.gioiTinh = reader.IsDBNull(2) ? null : reader.GetString(2);
+                        bacSi.ngaySinh = reader.IsDBNull(3) ? null : reader.GetDateTime(3).ToString("yyyy-MM-dd");
+                        bacSi.diaChi = reader.IsDBNull(4) ? null : reader.GetString(4);
+                        bacSi.soDienThoai = reader.IsDBNull(5) ? null : reader.GetString(5);
+                        bacSi.email = reader.IsDBNull(6) ? null : reader.GetString(6);
                         bacSi.taiKhoan = reader.IsDBNull(7) ? null : reader.GetString(7);
                         bacSi.matKhau = reader.IsDBNull(8) ? null : reader.GetString(8);
                         list.Add(bacSi);
@@ -153,6 +153,22 @@ namespace quanLyHieuThuoc.Model
 
         public static int Delete(int id)
         {
+            
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                using (MySqlCommand command = new MySqlCommand("SELECT COUNT(*) FROM hoadon WHERE maBacSi = @maBacSi", connection))
+                {
+                    command.Parameters.AddWithValue("@maBacSi", id);
+                    int count = Convert.ToInt32(command.ExecuteScalar());
+                    if (count > 0)
+                    {
+                        // Trả về một giá trị đặc biệt hoặc ném ra ngoại lệ
+                        throw new InvalidOperationException("Không thể xóa dược sĩ này vì đang được sử dụng trong hóa đơn.");
+                    }
+                }
+            }
+
             int rowAffected = 0;
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
